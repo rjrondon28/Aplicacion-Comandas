@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>POS Sales Terminal</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f46e5", // Indigo 600
+                        "primary-hover": "#4338ca", // Indigo 700
+                        "background-light": "#f8fafc", // Slate 50
+                        "background-dark": "#020617", // Slate 950
+                        "surface-dark": "#0f172a", // Slate 900
+                        "surface-highlight": "#1e293b", // Slate 800
+                        "text-main": "#f8fafc", // Slate 50
+                        "text-muted": "#94a3b8", // Slate 400
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem", // 12px
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    backdropBlur: {
+                        xs: '2px',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for horizontal lists */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased h-screen flex flex-col overflow-hidden text-slate-900 dark:text-slate-100">
+<!-- Top Navigation & Search -->
+<header class="flex-none px-4 pt-4 pb-2 z-20">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[20px]">point_of_sale</span>
+</div>
+<h1 class="text-lg font-bold tracking-tight">Terminal<span class="text-primary">.</span></h1>
+</div>
+<div aria-label="Profile" class="w-10 h-10 rounded-full bg-surface-highlight border border-slate-700 overflow-hidden relative">
+<img alt="User profile photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-aerHa4bg6DlxCsxuDbtQ88OhtKsmqh13RWuDthwb_BC92YQ44I5cL0-g67V996O2Q5ivYgAE40dHAQxIEnt2s-eQHquv9BhvJ8vr4iTorQaKSah08eKKTpDflRMEqr_kXrUC5-BgM2bvZlPMghb0ZwjUZ4YsrH3opIR7ucFy0iKi65TQ-jjjobKHRtl6_C6Wq-X1IcSv3q1IttPb_01Q85quodEXSeUY6VUYcH9zSZAw2dSMg011lkl_muw6pXn1Zz5uKYugwVu0"/>
+</div>
+</div>
+<!-- Search Bar with Glassmorphism -->
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-text-muted group-focus-within:text-primary transition-colors">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-3 border-none rounded-lg leading-5 bg-surface-dark/50 backdrop-blur-md text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-surface-dark transition-all duration-200 shadow-sm" placeholder="Search products, SKUs..." type="text"/>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer">
+<span class="material-symbols-outlined text-text-muted hover:text-white transition-colors">qr_code_scanner</span>
+</div>
+</div>
+</header>
+<!-- Main Content Area: Categories & Grid -->
+<main class="flex-1 flex flex-col overflow-hidden relative z-10">
+<!-- Category Pills -->
+<div class="flex-none px-4 py-3 overflow-x-auto no-scrollbar">
+<div class="flex gap-3">
+<button class="flex-none px-4 py-2 bg-primary text-white text-sm font-medium rounded-full shadow-lg shadow-primary/25 transition-transform active:scale-95">
+                    All Items
+                </button>
+<button class="flex-none px-4 py-2 bg-surface-highlight border border-slate-700/50 text-text-muted text-sm font-medium rounded-full hover:bg-slate-700 hover:text-white transition-colors active:scale-95">
+                    Drinks
+                </button>
+<button class="flex-none px-4 py-2 bg-surface-highlight border border-slate-700/50 text-text-muted text-sm font-medium rounded-full hover:bg-slate-700 hover:text-white transition-colors active:scale-95">
+                    Food
+                </button>
+<button class="flex-none px-4 py-2 bg-surface-highlight border border-slate-700/50 text-text-muted text-sm font-medium rounded-full hover:bg-slate-700 hover:text-white transition-colors active:scale-95">
+                    Merch
+                </button>
+<button class="flex-none px-4 py-2 bg-surface-highlight border border-slate-700/50 text-text-muted text-sm font-medium rounded-full hover:bg-slate-700 hover:text-white transition-colors active:scale-95">
+                    Services
+                </button>
+<button class="flex-none px-4 py-2 bg-surface-highlight border border-slate-700/50 text-text-muted text-sm font-medium rounded-full hover:bg-slate-700 hover:text-white transition-colors active:scale-95">
+                    Digital
+                </button>
+</div>
+</div>
+<!-- Product Grid -->
+<div class="flex-1 overflow-y-auto px-4 pb-24"> <!-- Padding bottom for cart sheet space -->
+<div class="grid grid-cols-2 gap-3 pb-4">
+<!-- Product Card 1 -->
+<div class="group relative bg-surface-dark rounded-lg p-3 active:scale-[0.98] transition-all duration-200 border border-slate-800/50 hover:border-primary/30 shadow-sm">
+<div class="aspect-square w-full bg-slate-800 rounded-md mb-3 overflow-hidden relative">
+<img alt="Red sneaker shoe" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_1eASkbYJqPFi75xbfK9zTMUNjKaOPwaqcGK6ke9wx1QURl0P3KNBv7gPgB5uf6ApkqUOUzRdSMJPfsPHamY_ftUoY9ARnBB6fC7626jjwOfl-k3kK5K9mFOVvbTNrXQxqDMof_goDOMqE2uiNGMJFOKWruvzgk9KwNyBeKNG45b7EkdcChSvETAhaIxe0HBqGXP43ixuhqMkZH1K_wVJkF_JEyqcNE6Qul-0xmmF_2PrK4gRSdW-AqYITOaAmA12hFjw8O9N12aL"/>
+<div class="absolute top-2 right-2 w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-sm font-medium text-slate-100 truncate">Nike Air Max</h3>
+<div class="flex justify-between items-center">
+<span class="text-xs text-text-muted">In Stock</span>
+<span class="text-sm font-bold text-white">$129.00</span>
+</div>
+</div>
+<!-- Add Overlay -->
+<div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors rounded-lg pointer-events-none"></div>
+</div>
+<!-- Product Card 2 -->
+<div class="group relative bg-surface-dark rounded-lg p-3 active:scale-[0.98] transition-all duration-200 border border-slate-800/50 hover:border-primary/30 shadow-sm">
+<div class="aspect-square w-full bg-slate-800 rounded-md mb-3 overflow-hidden relative">
+<img alt="White wristwatch product" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCO4Y1HhrqPvETl1rE7L_KzsW6HIuBD5cLo5ptmQNShdnXqox-yhn2FpRinGhvdJg5etvdl4AyUSWOMcc_NCf3aVztLiEuy5vZgX9tnxEW6-0-Rz_WAsUOr38qRaZpJ02k4exYGBeHxRzX3YXbm4LgIRS_5oJaCjwtX-4CdgZ8CxeHchYpLhthFpkcJfvknQ07tYvNtYQLE7e6ipGUz9Hk4kO0KVKqOCWjvitCT9HzgD9fWPx0vvkBKHP846-8RkOqGZ36vYnlJZzMl"/>
+<div class="absolute top-2 right-2 w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-sm font-medium text-slate-100 truncate">Classic Watch</h3>
+<div class="flex justify-between items-center">
+<span class="text-xs text-text-muted">In Stock</span>
+<span class="text-sm font-bold text-white">$249.00</span>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group relative bg-surface-dark rounded-lg p-3 active:scale-[0.98] transition-all duration-200 border border-slate-800/50 hover:border-primary/30 shadow-sm ring-1 ring-primary/20">
+<!-- Selected State Indicator -->
+<div class="absolute -top-1 -right-1 w-6 h-6 bg-primary rounded-full flex items-center justify-center z-10 shadow-lg scale-100 transition-transform">
+<span class="text-xs font-bold text-white">1</span>
+</div>
+<div class="aspect-square w-full bg-slate-800 rounded-md mb-3 overflow-hidden relative">
+<img alt="Over ear headphones" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAfrUaCBx4sEMHH8_HFXCHqNgiTaquWFdaUJBQ4ONreJeYL8ImOEhjCBz5DyBWzkz2lpERuVrM0nOB1HXjZDAIsmeGA_V8Q1tdamlBII15jEX9Wkin4ga1i4TgxL0lJlUNiOqx62KRXBXB6voWx4_bJUf0aHXzeY9eOE9GUGtHNDPAYS-mPZpGbMXjIUgLbbQjT8Yq4wgvfQ2AeZ5xpfhWgI8KtsruL4oCriU9yOrvVB9uJZdBBUpeP0FQ4bmBxmoHtpW2CLC8N-Ao"/>
+<div class="absolute top-2 right-2 w-2 h-2 rounded-full bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.5)]"></div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-sm font-medium text-slate-100 truncate">Premium Headphones</h3>
+<div class="flex justify-between items-center">
+<span class="text-xs text-text-muted">Low Stock</span>
+<span class="text-sm font-bold text-white">$299.00</span>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group relative bg-surface-dark rounded-lg p-3 active:scale-[0.98] transition-all duration-200 border border-slate-800/50 hover:border-primary/30 shadow-sm">
+<div class="aspect-square w-full bg-slate-800 rounded-md mb-3 overflow-hidden relative">
+<img alt="Instant camera polaroid" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwwaIRyqULGnbEeXxgAm7b3OQc5UsB5drRDC3WoBb3Y8bECZVN5mQR6Z9-q6WEaTWRhRj_u4k38eesM_iX6SFUCkFbFIpVbMpi5CmBpirAmvWw2ydDVCRD_eQtOWjWScTlWHOKYgJh2JOnE3vKyE4wASd1sppDozwREiOU_UIauNruBMxa4LHcAK4PccPt9MZmsv3DNmhdj178Ah1n-fwq2fV7sb24KipxsJz8cObmK78AcyuQh8Pfcny9AymMaDgiIDlcgj6VxoeM"/>
+<div class="absolute top-2 right-2 w-2 h-2 rounded-full bg-slate-600"></div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-sm font-medium text-slate-100 truncate">Insta Camera</h3>
+<div class="flex justify-between items-center">
+<span class="text-xs text-text-muted">Out of Stock</span>
+<span class="text-sm font-bold text-white">$89.00</span>
+</div>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="group relative bg-surface-dark rounded-lg p-3 active:scale-[0.98] transition-all duration-200 border border-slate-800/50 hover:border-primary/30 shadow-sm">
+<div class="aspect-square w-full bg-slate-800 rounded-md mb-3 overflow-hidden relative">
+<img alt="Coffee beans bag" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhS7sL7MbmGxABqpo7BrR6AjBwh5YKe2e03mckTFAoa5vtVnwP72lF139eftHhHTjBXQdEqPgWWJXr8Q4cGd3-_sLbfcISIU_U5T9j4HwzbVzIIyxQFEfWiIvenQKPx8AUKbgV70uyfeiO_IGiWnjwMAu4IgfVkDIUNpwwuNcVEpblc4eOZJFWdsn0LXZCXw44dRyTDq-q-naMSg7bqBO292srH-EesdCezppR5n5AOUdVZG9meg8M1MHPGSA3yI-64rRdnaYTCUQ6"/>
+<div class="absolute top-2 right-2 w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-sm font-medium text-slate-100 truncate">House Blend</h3>
+<div class="flex justify-between items-center">
+<span class="text-xs text-text-muted">In Stock</span>
+<span class="text-sm font-bold text-white">$18.00</span>
+</div>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="group relative bg-surface-dark rounded-lg p-3 active:scale-[0.98] transition-all duration-200 border border-slate-800/50 hover:border-primary/30 shadow-sm">
+<div class="aspect-square w-full bg-slate-800 rounded-md mb-3 overflow-hidden relative">
+<img alt="Ceramic modern vase" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF5trC8dumDAJztyWOtndf3BgCP5U8D1GLVIUoxhVN18ue_9rn7CT24kLO_mud8j_zC85LxKu9ty25S3Ky64JvZ8zRU2XS3VStDH4GiGtNnh11aD4ufsVQejWLSUCA-zqsQi-KL_Sz9oFNy6g9QDPm4r20Bzc2GBhIzNruzuhhUuMhfVJ1fWH-7--Z967AKq5QGLxVZcsjhQx_lexHLGopILfMwFZuWxtQhsdb5NPwHiN8m7HCvoijqNQrC0EtIbeTz9cTGVjQq6HZ"/>
+<div class="absolute top-2 right-2 w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="text-sm font-medium text-slate-100 truncate">Ceramic Vase</h3>
+<div class="flex justify-between items-center">
+<span class="text-xs text-text-muted">In Stock</span>
+<span class="text-sm font-bold text-white">$45.00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Cart / Checkout Panel (Fixed Bottom Sheet) -->
+<!-- This simulates the "30%" part of the split, acting as a drawer on mobile -->
+<div class="fixed bottom-0 left-0 right-0 z-30 flex flex-col bg-surface-dark border-t border-slate-800 shadow-[0_-4px_20px_rgba(0,0,0,0.4)] rounded-t-2xl">
+<!-- Drag Handle / Peek Indicator -->
+<div class="w-full flex justify-center pt-3 pb-1 cursor-grab active:cursor-grabbing">
+<div class="w-12 h-1.5 rounded-full bg-slate-700"></div>
+</div>
+<!-- Cart Items Preview (Collapsed State Logic: Only showing 2 items here for demo) -->
+<div class="px-4 py-2 space-y-3 max-h-[160px] overflow-y-auto">
+<!-- Item 1 -->
+<div class="flex items-center justify-between group">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded bg-slate-800 overflow-hidden flex-shrink-0">
+<img alt="Headphones thumbnail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuB6uRmONhP95HLqupNMQnfeF7sKjtLpr6tAFxIU1beOTv3sQZYiUd_66PxwI_dspElxhDocGcdV418kmGBIfxqvxzo8gIzHPP88w4ZjWFL__ZfVkbmIznXi_SnzJqTY41-b0Q6mUz0e2bnxcYXhkJjGB-rERsnRREAKC_xSYgBF-3xNiqUyneqWPqX1UGpkhlN2rHFF5AMkRCa0VzvvdoDzFcCcscXVEPSXWCq16kD5dYpJ0wVNLfQ6T8vrsF5Q4jEOnK7XOvOqGJ"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white leading-tight">Premium Headphones</span>
+<span class="text-xs text-text-muted">$299.00 / unit</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-7 h-7 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center hover:bg-slate-700 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="text-sm font-semibold w-2 text-center">1</span>
+<button class="w-7 h-7 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center hover:bg-slate-700 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between group">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded bg-slate-800 overflow-hidden flex-shrink-0">
+<img alt="Sneakers thumbnail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyjAburJr8Xvu6MRn2-G2MSM_NrM8pV0zGR9VX4lUV2HzjmlzbbEZ-db9qrYiQkvBaaaWHC3pfziFHOOxpiUf7dzPoi1w14wYbaGGfgD4w1qLCSPv0tzuzTP9sfT_11qvzGD8Mq602g8EM6IgJzYAQh8VJKzku3ct7lOsRbQKouib-m3ie-g0bbkFSlK6Xeppr6s2xvw_1Gd-Ip-Dux2gCIzeMSsFq76kquvqOsqSDd_QomSGy6BKWr-GDnPV7Ai5cy_kSGs6m5Kaz"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white leading-tight">Nike Air Max</span>
+<span class="text-xs text-text-muted">$129.00 / unit</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-7 h-7 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center hover:bg-slate-700 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[16px]">remove</span>
+</button>
+<span class="text-sm font-semibold w-2 text-center">1</span>
+<button class="w-7 h-7 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center hover:bg-slate-700 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Ticket Summary & Action -->
+<div class="p-4 bg-surface-dark border-t border-slate-800/50">
+<div class="flex justify-between items-end mb-4">
+<div class="flex flex-col">
+<span class="text-xs font-medium text-text-muted uppercase tracking-wider">Total</span>
+<span class="text-xs text-text-muted">3 items</span>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-2xl font-bold text-white tracking-tight">$428.00</span>
+<span class="text-xs text-emerald-400 font-medium">Tax included</span>
+</div>
+</div>
+<button class="w-full bg-primary hover:bg-primary-hover active:bg-primary-hover/90 text-white font-semibold py-4 rounded-xl flex items-center justify-between px-6 transition-all duration-200 shadow-[0_4px_14px_0_rgba(79,70,229,0.4)] group">
+<span class="text-lg">Checkout</span>
+<div class="flex items-center gap-2">
+<span class="text-lg opacity-90">$428.00</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Bottom Navigation Bar (Optional for navigation context) -->
+<nav class="fixed bottom-0 w-full hidden">
+<!-- Hidden because the checkout panel covers it, but structurally present if the panel was collapsible -->
+</nav>
+</body></html>

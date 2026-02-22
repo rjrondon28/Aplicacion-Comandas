@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Loyalty and CRM Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4d45e8", // Indigo-600 ish
+                        "primary-dark": "#3b34c9",
+                        "slate-950": "#020617",
+                        "slate-900": "#0f172a",
+                        "slate-800": "#1e293b",
+                        "emerald-500": "#10b981",
+                        "amber-500": "#f59e0b",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.75rem", // 12px
+                        "lg": "1rem", 
+                        "xl": "1.5rem", 
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-slate-950 text-slate-100 font-display min-h-screen flex flex-col antialiased selection:bg-primary selection:text-white">
+<!-- Header Section -->
+<header class="sticky top-0 z-10 bg-slate-950/80 backdrop-blur-md border-b border-slate-800 pb-4 pt-6 px-4">
+<div class="flex items-center justify-between mb-4">
+<h1 class="text-xl font-bold tracking-tight">Loyalty Hub</h1>
+<button class="p-2 rounded-full hover:bg-slate-800 text-slate-400 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+<!-- Search and Filter -->
+<div class="flex gap-3 mb-4">
+<div class="relative flex-1">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-3 bg-slate-900 border-none rounded text-sm placeholder-slate-500 text-white focus:ring-2 focus:ring-primary shadow-sm" placeholder="Search name, phone, or email" type="text"/>
+</div>
+<button class="flex items-center justify-center w-12 bg-slate-900 rounded hover:bg-slate-800 text-slate-400 transition-colors shadow-sm">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</div>
+<!-- Primary Action -->
+<button class="w-full bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-4 rounded shadow-lg shadow-primary/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">add</span>
+            New Customer
+        </button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto px-4 py-6 space-y-6">
+<!-- Featured Stats Card -->
+<section class="grid grid-cols-2 gap-4">
+<div class="bg-slate-900 p-5 rounded border border-slate-800/50 shadow-sm relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-20 h-20 bg-primary/10 rounded-full blur-2xl group-hover:bg-primary/20 transition-all"></div>
+<div class="flex items-center gap-2 mb-2 text-slate-400 text-xs font-medium uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px]">group</span>
+                    Members
+                </div>
+<div class="flex items-end gap-2">
+<span class="text-2xl font-bold text-white">1,248</span>
+<span class="text-xs text-emerald-500 font-medium mb-1 flex items-center">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> 12%
+                    </span>
+</div>
+</div>
+<div class="bg-slate-900 p-5 rounded border border-slate-800/50 shadow-sm relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-20 h-20 bg-emerald-500/10 rounded-full blur-2xl group-hover:bg-emerald-500/20 transition-all"></div>
+<div class="flex items-center gap-2 mb-2 text-slate-400 text-xs font-medium uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px]">stars</span>
+                    Points
+                </div>
+<div class="flex items-end gap-2">
+<span class="text-2xl font-bold text-white">850k</span>
+<span class="text-xs text-slate-500 mb-1">issued</span>
+</div>
+</div>
+</section>
+<!-- Filter Tabs -->
+<div class="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
+<button class="px-4 py-1.5 rounded-full bg-slate-800 text-white text-sm font-medium whitespace-nowrap border border-slate-700">All Customers</button>
+<button class="px-4 py-1.5 rounded-full bg-slate-950 text-slate-400 text-sm font-medium whitespace-nowrap border border-slate-800 hover:border-slate-700">VIP</button>
+<button class="px-4 py-1.5 rounded-full bg-slate-950 text-slate-400 text-sm font-medium whitespace-nowrap border border-slate-800 hover:border-slate-700">Regulars</button>
+<button class="px-4 py-1.5 rounded-full bg-slate-950 text-slate-400 text-sm font-medium whitespace-nowrap border border-slate-800 hover:border-slate-700">At Risk</button>
+</div>
+<!-- Customer List -->
+<section class="space-y-3">
+<h2 class="text-sm font-semibold text-slate-500 uppercase tracking-wider pl-1">Recent Activity</h2>
+<!-- Customer Row 1: VIP (Expanded State Simulation) -->
+<div class="bg-slate-900 rounded border border-slate-800/50 overflow-hidden shadow-sm transition-all active:scale-[0.99]">
+<div class="p-4 flex items-center gap-4">
+<!-- Avatar -->
+<div class="relative shrink-0">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-inner">
+                            AF
+                        </div>
+<div class="absolute -bottom-1 -right-1 bg-slate-900 rounded-full p-0.5">
+<div class="w-4 h-4 rounded-full bg-amber-500 border-2 border-slate-900" title="Gold Member"></div>
+</div>
+</div>
+<!-- Info -->
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<h3 class="text-base font-semibold text-white truncate">Alice Freeman</h3>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-500 uppercase tracking-wide border border-amber-500/20">Gold</span>
+</div>
+<p class="text-xs text-slate-400 mt-0.5">Last visit: 2 days ago</p>
+</div>
+<!-- Points -->
+<div class="text-right shrink-0">
+<div class="font-mono text-base font-medium text-white">4,200</div>
+<div class="text-[10px] text-slate-500 uppercase font-medium">Pts</div>
+</div>
+</div>
+<!-- Quick Actions (Visible on expand) -->
+<div class="flex border-t border-slate-800">
+<button class="flex-1 py-3 text-sm font-medium text-emerald-500 hover:bg-slate-800/50 flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px]">redeem</span>
+                        Redeem
+                    </button>
+<div class="w-px bg-slate-800"></div>
+<button class="flex-1 py-3 text-sm font-medium text-primary hover:bg-slate-800/50 flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                        Add Points
+                    </button>
+</div>
+</div>
+<!-- Customer Row 2: Silver -->
+<div class="bg-slate-900 rounded border border-slate-800/50 p-4 flex items-center gap-4 shadow-sm active:bg-slate-800 transition-colors cursor-pointer">
+<div class="relative shrink-0">
+<img alt="Portrait of Marcus Chen" class="w-12 h-12 rounded-full object-cover border border-slate-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaXptUMfi2jQIfKLqXgi8bs8u_97MFVyAVv5l4ETD1Vviez-MP3OMVTxlbONp6i5Qv9PK_8nsJpdrWmIU365J0OwQ7xqpjNAg9AzykRsQeuaVJQNJ-edInRuCP06hzEBDp7FNttYOwlLarytjDUAwjpAB3uk_q59zUCBbZl7sQsmbeCpgCXi1eT4HTTdqepDc_X3NWA5LFcJzpC8876d0CA7qoC9_wosfPmiT_ZIGSL0mPr48wey_oZK-pyz6lBlLs2PAhSW0a3GhB"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<h3 class="text-base font-semibold text-white truncate">Marcus Chen</h3>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-700/50 text-slate-300 uppercase tracking-wide border border-slate-600/30">Silver</span>
+</div>
+<p class="text-xs text-slate-400 mt-0.5">Last visit: Today, 10:45 AM</p>
+</div>
+<div class="text-right shrink-0">
+<div class="font-mono text-base font-medium text-white">1,150</div>
+<div class="text-[10px] text-slate-500 uppercase font-medium">Pts</div>
+</div>
+</div>
+<!-- Customer Row 3: Bronze (New) -->
+<div class="bg-slate-900 rounded border border-slate-800/50 p-4 flex items-center gap-4 shadow-sm active:bg-slate-800 transition-colors cursor-pointer">
+<div class="relative shrink-0">
+<div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 font-bold text-lg border border-slate-700">
+                        SJ
+                    </div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<h3 class="text-base font-semibold text-white truncate">Sarah Jones</h3>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-500 uppercase tracking-wide border border-slate-700">Bronze</span>
+</div>
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<p class="text-xs text-emerald-500 font-medium">Reward Available</p>
+</div>
+</div>
+<div class="text-right shrink-0">
+<div class="font-mono text-base font-medium text-white">450</div>
+<div class="text-[10px] text-slate-500 uppercase font-medium">Pts</div>
+</div>
+</div>
+<!-- Customer Row 4: VIP -->
+<div class="bg-slate-900 rounded border border-slate-800/50 p-4 flex items-center gap-4 shadow-sm active:bg-slate-800 transition-colors cursor-pointer">
+<div class="relative shrink-0">
+<img alt="Portrait of Elena Rodriguez" class="w-12 h-12 rounded-full object-cover border border-slate-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNf336_UifyvIadOWQyQERHxqQ6sX5-66DIaBWxqFyMWrTQiSfZRpQDvJ0YxX40f4YrYNjsHdISpVWsKQnVvkb7OINEPmy_f6sJ3-Wyf4P_JyM7wcjURTnvCoZOWIk69q5B-S81uRaw67gMJjjqM794O0nPWhJdcthDGRNDEiipbnjn69TG8C-c2viJSSpGNZk5Gl8qxRAVa3fHbqr_QNBY9lCELaJR330e23D79uygSJ49gjl9-q9C1K2UeT7kcIxN3R_cjAfE5DG"/>
+<div class="absolute -bottom-1 -right-1 bg-slate-900 rounded-full p-0.5">
+<div class="w-4 h-4 rounded-full bg-primary border-2 border-slate-900" title="Platinum Member"></div>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<h3 class="text-base font-semibold text-white truncate">Elena Rodriguez</h3>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-primary/20 text-primary uppercase tracking-wide border border-primary/20">Platinum</span>
+</div>
+<p class="text-xs text-slate-400 mt-0.5">Last visit: 1 week ago</p>
+</div>
+<div class="text-right shrink-0">
+<div class="font-mono text-base font-medium text-white">12,050</div>
+<div class="text-[10px] text-slate-500 uppercase font-medium">Pts</div>
+</div>
+</div>
+<!-- Customer Row 5: Silver -->
+<div class="bg-slate-900 rounded border border-slate-800/50 p-4 flex items-center gap-4 shadow-sm active:bg-slate-800 transition-colors cursor-pointer opacity-70 hover:opacity-100">
+<div class="relative shrink-0">
+<div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 font-bold text-lg border border-slate-700">
+                        DK
+                    </div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2">
+<h3 class="text-base font-semibold text-white truncate">David Kim</h3>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-700/50 text-slate-300 uppercase tracking-wide border border-slate-600/30">Silver</span>
+</div>
+<p class="text-xs text-slate-500 mt-0.5">Last visit: 3 months ago</p>
+</div>
+<div class="text-right shrink-0">
+<div class="font-mono text-base font-medium text-white">890</div>
+<div class="text-[10px] text-slate-500 uppercase font-medium">Pts</div>
+</div>
+</div>
+</section>
+<!-- Bottom Spacer for nav bar -->
+<div class="h-20"></div>
+</main>
+<!-- Bottom Navigation Bar (Sticky) -->
+<nav class="fixed bottom-0 left-0 right-0 border-t border-slate-800 bg-slate-900/90 backdrop-blur-lg px-6 pb-6 pt-3 z-50">
+<div class="flex justify-between items-center max-w-md mx-auto">
+<a class="flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-slate-300 transition-colors w-16" href="#">
+<span class="material-symbols-outlined text-[24px]">grid_view</span>
+<span class="text-[10px] font-medium">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-slate-300 transition-colors w-16" href="#">
+<span class="material-symbols-outlined text-[24px]">receipt_long</span>
+<span class="text-[10px] font-medium">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-primary w-16 relative" href="#">
+<div class="absolute -top-1 w-1 h-1 bg-primary rounded-full"></div>
+<span class="material-symbols-outlined text-[24px] font-variation-settings-'FILL'1">group</span>
+<span class="text-[10px] font-medium">People</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-slate-300 transition-colors w-16" href="#">
+<span class="material-symbols-outlined text-[24px]">bar_chart</span>
+<span class="text-[10px] font-medium">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-slate-300 transition-colors w-16" href="#">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<span class="text-[10px] font-medium">More</span>
+</a>
+</div>
+</nav>
+</body></html>

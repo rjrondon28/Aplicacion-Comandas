@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Payment Success</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4848e5",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#020617", /* Adjusted to Slate 950 based on user request */
+                        "card-dark": "#0f172a", /* Slate 900 */
+                        "emerald-glow": "rgba(16, 185, 129, 0.5)",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["Space Mono", "monospace"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        "glow": "0 0 20px -5px var(--tw-shadow-color)",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .receipt-cut-pattern {
+            background-image: radial-gradient(circle at 10px -5px, transparent 12px, #0f172a 13px);
+            background-size: 20px 20px;
+            background-repeat: repeat-x;
+            height: 15px;
+            width: 100%;
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            transform: rotate(180deg);
+        }
+        .receipt-top-pattern {
+            background-image: radial-gradient(circle at 10px 15px, transparent 12px, #0f172a 13px);
+            background-size: 20px 20px;
+            background-repeat: repeat-x;
+            height: 15px;
+            width: 100%;
+            position: absolute;
+            top: -15px;
+            left: 0;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen text-slate-900 dark:text-slate-100 antialiased selection:bg-primary selection:text-white">
+<div class="max-w-md mx-auto min-h-screen flex flex-col relative px-6 pt-12 pb-6">
+<!-- Status Section -->
+<div class="flex flex-col items-center justify-center mb-8 animate-fade-in-down">
+<div class="relative flex items-center justify-center w-24 h-24 mb-6 rounded-full bg-emerald-500/10 shadow-glow shadow-emerald-500/30">
+<div class="absolute inset-0 rounded-full border border-emerald-500/20"></div>
+<span class="material-symbols-outlined text-6xl text-emerald-500" style="font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 48;">check</span>
+</div>
+<h1 class="text-3xl font-semibold text-slate-900 dark:text-white mb-2 text-center tracking-tight">Payment Successful</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Transaction ID: <span class="font-mono text-xs tracking-wider">#8392019</span></p>
+</div>
+<!-- Receipt Card -->
+<div class="relative w-full bg-white dark:bg-card-dark rounded-t-lg rounded-b-lg p-6 shadow-2xl shadow-black/50 mb-auto">
+<!-- Decorative receipt edges (CSS purely visual) -->
+<!-- <div class="receipt-top-pattern dark:bg-transparent"></div> -->
+<!-- Receipt Header -->
+<div class="flex flex-col items-center border-b border-dashed border-slate-200 dark:border-slate-700/50 pb-6 mb-6">
+<div class="w-16 h-16 rounded-xl bg-slate-100 dark:bg-slate-800 mb-4 overflow-hidden flex items-center justify-center border border-slate-200 dark:border-slate-700">
+<img class="w-full h-full object-cover opacity-80 mix-blend-luminosity" data-alt="Acme Boutique Logo showing abstract geometric shapes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL9dyFtO9_-_V_WdllPL4PU2Qra-y_Ijv4N9-5CHx3FnCat_VVGG5vGfWLJc_Jyx6xCdoKaXRaE6wwsX5yBww7Nt290aGegh5ImVpIXPNLhMFVuyuWXt-ehUgSaj-VfmSisSAgBKXGzyXqQGDdc-8wH1oIFcmxaB8yyqNp3ntgShBuIyyojumZt_6o6hC45Aj2zfnGsUaEensPBhD1wiW0r0JZsLToYK2JiR4AKETNo1n4BJZvI1BRAwax8AXaViruzbeBRGh_YHo0"/>
+</div>
+<h2 class="text-xl font-bold text-slate-900 dark:text-slate-50 mb-1">Acme Boutique</h2>
+<div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>Oct 24, 2023 • 10:30 AM</span>
+</div>
+</div>
+<!-- Itemized List -->
+<div class="space-y-4 mb-6">
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">Premium Leather Wallet</span>
+<span class="text-xs text-slate-400 dark:text-slate-500">Qty: 1</span>
+</div>
+<span class="font-mono text-sm font-medium text-slate-900 dark:text-slate-200">$45.00</span>
+</div>
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">Ceramic Mug</span>
+<span class="text-xs text-slate-400 dark:text-slate-500">Qty: 2</span>
+</div>
+<span class="font-mono text-sm font-medium text-slate-900 dark:text-slate-200">$24.00</span>
+</div>
+</div>
+<!-- Totals Section -->
+<div class="bg-slate-50 dark:bg-slate-800/50 rounded-lg p-4 space-y-3 mb-6">
+<div class="flex justify-between text-xs text-slate-500 dark:text-slate-400">
+<span>Subtotal</span>
+<span class="font-mono">$69.00</span>
+</div>
+<div class="flex justify-between text-xs text-slate-500 dark:text-slate-400">
+<span>Tax (8%)</span>
+<span class="font-mono">$5.52</span>
+</div>
+<div class="border-t border-slate-200 dark:border-slate-700/50 pt-3 flex justify-between items-end">
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-300">Total Paid</span>
+<span class="font-mono text-2xl font-bold text-primary">$74.52</span>
+</div>
+</div>
+<!-- Payment Method Info -->
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-3">
+<div class="bg-white dark:bg-slate-200 px-2 py-1 rounded border border-slate-200">
+<!-- Visa Logo Approximation for design -->
+<span class="font-bold italic text-blue-800 text-xs tracking-tighter">VISA</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs text-slate-400 dark:text-slate-500 uppercase tracking-wider">Payment Method</span>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">Visa ending in 4242</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-emerald-500 text-xl">verified_user</span>
+</div>
+<!-- Decorative jagged bottom (visual hack using repeating radial gradient) -->
+<div class="absolute -bottom-3 left-0 w-full h-4 overflow-hidden">
+<div class="w-full h-full bg-[radial-gradient(circle_at_10px_-6px,_transparent_12px,_#0f172a_13px)] bg-[length:20px_20px] rotate-180"></div>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="mt-8 space-y-3 w-full z-10">
+<button class="w-full group bg-primary hover:bg-primary/90 text-white font-semibold py-4 px-6 rounded-xl shadow-lg shadow-primary/20 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+<span>Done</span>
+<span class="material-symbols-outlined text-[20px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="w-full group bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-white font-medium py-3.5 px-6 rounded-xl transition-all active:scale-[0.98] flex items-center justify-center gap-2 border border-transparent dark:border-slate-700">
+<span class="material-symbols-outlined text-[20px] text-slate-500 dark:text-slate-400">ios_share</span>
+<span>Send Receipt</span>
+</button>
+</div>
+</div>
+</body></html>

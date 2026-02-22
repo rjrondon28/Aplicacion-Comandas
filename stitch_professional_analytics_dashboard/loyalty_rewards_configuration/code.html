@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Loyalty Rewards Configuration</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4d45e8",
+                        "primary-dark": "#3b34b5",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#020617", /* Slate 950 */
+                        "surface-dark": "#0f172a", /* Slate 900 */
+                        "surface-dark-highlight": "#1e293b", /* Slate 800 */
+                        "silver": "#94a3b8",
+                        "gold": "#fbbf24",
+                        "platinum": "#e2e8f0",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem", /* 12px */
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for horizontal tier list */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-display selection:bg-primary/30">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center px-4 h-14 justify-between max-w-lg mx-auto w-full">
+<button class="text-slate-900 dark:text-white flex size-10 shrink-0 items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+</button>
+<h1 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">Loyalty Settings</h1>
+<button class="flex h-10 items-center justify-end px-2 text-primary font-bold text-base hover:text-primary-dark transition-colors">
+                Save
+            </button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col max-w-lg mx-auto w-full overflow-x-hidden pb-24">
+<!-- Enable Toggle Section -->
+<div class="px-4 py-6">
+<div class="flex items-center justify-between gap-4 p-4 bg-white dark:bg-surface-dark rounded-lg border border-slate-200 dark:border-surface-dark-highlight shadow-sm">
+<div class="flex items-center gap-3 overflow-hidden">
+<div class="flex items-center justify-center rounded-lg bg-primary/10 dark:bg-primary/20 shrink-0 size-10 text-primary">
+<span class="material-symbols-outlined text-[24px]">loyalty</span>
+</div>
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-white text-base font-semibold leading-tight">Enable Program</span>
+<span class="text-slate-500 dark:text-slate-400 text-xs truncate">Allow customers to earn points</span>
+</div>
+</div>
+<div class="shrink-0">
+<label class="relative flex h-[31px] w-[51px] cursor-pointer items-center rounded-full border-none bg-slate-200 dark:bg-slate-700 p-0.5 has-[:checked]:justify-end has-[:checked]:bg-primary transition-colors duration-300">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<div class="h-[27px] w-[27px] rounded-full bg-white shadow-sm transition-all duration-300 peer-checked:bg-white"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- Earning Rules -->
+<section class="px-4 mb-8">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight mb-3">Earning Rules</h3>
+<div class="flex flex-col sm:flex-row gap-4">
+<div class="flex-1 bg-white dark:bg-surface-dark p-4 rounded-lg border border-slate-200 dark:border-surface-dark-highlight">
+<label class="flex flex-col w-full">
+<span class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-2">Spend Amount ($)</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold">$</span>
+<input class="w-full bg-slate-50 dark:bg-surface-dark-highlight rounded-lg border-none focus:ring-2 focus:ring-primary text-slate-900 dark:text-white pl-8 py-3 font-mono font-bold text-lg" type="number" value="1.00"/>
+</div>
+</label>
+</div>
+<div class="flex items-center justify-center text-slate-400 rotate-90 sm:rotate-0">
+<span class="material-symbols-outlined">arrow_right_alt</span>
+</div>
+<div class="flex-1 bg-white dark:bg-surface-dark p-4 rounded-lg border border-slate-200 dark:border-surface-dark-highlight">
+<label class="flex flex-col w-full">
+<span class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-2">Points Earned</span>
+<div class="relative">
+<span class="absolute right-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 text-[20px]">star</span>
+<input class="w-full bg-slate-50 dark:bg-surface-dark-highlight rounded-lg border-none focus:ring-2 focus:ring-primary text-slate-900 dark:text-white pr-10 pl-4 py-3 font-mono font-bold text-lg text-right" type="number" value="10"/>
+</div>
+</label>
+</div>
+</div>
+</section>
+<!-- Tiers Carousel -->
+<section class="mb-8">
+<div class="flex items-center justify-between px-4 mb-3">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">Membership Tiers</h3>
+<button class="text-primary text-sm font-semibold">Edit Tiers</button>
+</div>
+<div class="flex overflow-x-auto gap-4 px-4 pb-4 no-scrollbar snap-x snap-mandatory">
+<!-- Silver Card -->
+<div class="snap-center shrink-0 w-[200px] h-[140px] bg-gradient-to-br from-slate-100 to-slate-200 dark:from-surface-dark dark:to-surface-dark-highlight rounded-lg p-4 flex flex-col justify-between border-l-4 border-silver shadow-lg relative group overflow-hidden">
+<div class="absolute right-0 top-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[64px] text-silver">verified</span>
+</div>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Entry Level</p>
+<h4 class="text-slate-700 dark:text-slate-200 text-xl font-bold">Silver</h4>
+</div>
+<div>
+<p class="text-slate-900 dark:text-white font-mono font-bold text-lg">0 - 499</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">Points required</p>
+</div>
+</div>
+<!-- Gold Card -->
+<div class="snap-center shrink-0 w-[200px] h-[140px] bg-gradient-to-br from-amber-50 to-amber-100 dark:from-surface-dark dark:to-[#2e2305] rounded-lg p-4 flex flex-col justify-between border-l-4 border-gold shadow-lg relative group overflow-hidden">
+<div class="absolute right-0 top-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[64px] text-gold">verified</span>
+</div>
+<div>
+<p class="text-amber-600/70 dark:text-amber-500/70 text-xs font-semibold uppercase tracking-wider mb-1">Mid Level</p>
+<h4 class="text-amber-800 dark:text-amber-400 text-xl font-bold">Gold</h4>
+</div>
+<div>
+<p class="text-amber-900 dark:text-amber-100 font-mono font-bold text-lg">500 - 1999</p>
+<p class="text-amber-700/60 dark:text-amber-200/50 text-xs">Points required</p>
+</div>
+</div>
+<!-- Platinum Card -->
+<div class="snap-center shrink-0 w-[200px] h-[140px] bg-gradient-to-br from-slate-200 to-slate-300 dark:from-surface-dark dark:to-slate-800 rounded-lg p-4 flex flex-col justify-between border-l-4 border-platinum shadow-lg relative group overflow-hidden">
+<div class="absolute right-0 top-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[64px] text-platinum">verified</span>
+</div>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">VIP Level</p>
+<h4 class="text-slate-800 dark:text-white text-xl font-bold">Platinum</h4>
+</div>
+<div>
+<p class="text-slate-900 dark:text-white font-mono font-bold text-lg">2000+</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">Points required</p>
+</div>
+</div>
+<!-- Spacer for scroll padding -->
+<div class="w-2 shrink-0"></div>
+</div>
+</section>
+<!-- Active Rewards List -->
+<section class="px-4 flex-1">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight mb-3">Active Rewards</h3>
+<div class="flex flex-col gap-3">
+<!-- Reward Item 1 -->
+<div class="group flex items-center justify-between p-4 bg-white dark:bg-surface-dark rounded-lg border border-slate-200 dark:border-surface-dark-highlight shadow-sm transition-all hover:border-primary/50">
+<div class="flex items-center gap-4">
+<div class="flex size-10 items-center justify-center rounded-full bg-orange-100 dark:bg-orange-500/20 text-orange-600 dark:text-orange-400">
+<span class="material-symbols-outlined text-[20px]">local_cafe</span>
+</div>
+<div>
+<h4 class="text-slate-900 dark:text-white text-base font-semibold">Free Coffee</h4>
+<p class="text-primary text-sm font-medium">200 pts</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-full hover:bg-slate-100 dark:hover:bg-surface-dark-highlight transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-500 dark:hover:text-red-400 rounded-full hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Reward Item 2 -->
+<div class="group flex items-center justify-between p-4 bg-white dark:bg-surface-dark rounded-lg border border-slate-200 dark:border-surface-dark-highlight shadow-sm transition-all hover:border-primary/50">
+<div class="flex items-center gap-4">
+<div class="flex size-10 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">
+<span class="material-symbols-outlined text-[20px]">percent</span>
+</div>
+<div>
+<h4 class="text-slate-900 dark:text-white text-base font-semibold">10% Discount</h4>
+<p class="text-primary text-sm font-medium">500 pts</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-full hover:bg-slate-100 dark:hover:bg-surface-dark-highlight transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-500 dark:hover:text-red-400 rounded-full hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Reward Item 3 -->
+<div class="group flex items-center justify-between p-4 bg-white dark:bg-surface-dark rounded-lg border border-slate-200 dark:border-surface-dark-highlight shadow-sm transition-all hover:border-primary/50">
+<div class="flex items-center gap-4">
+<div class="flex size-10 items-center justify-center rounded-full bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+</div>
+<div>
+<h4 class="text-slate-900 dark:text-white text-base font-semibold">$20 Voucher</h4>
+<p class="text-primary text-sm font-medium">2500 pts</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded-full hover:bg-slate-100 dark:hover:bg-surface-dark-highlight transition-colors">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-500 dark:hover:text-red-400 rounded-full hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Action Area -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 z-40">
+<div class="max-w-lg mx-auto w-full">
+<button class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white rounded-lg h-14 font-bold text-base shadow-lg shadow-primary/25 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[24px]">add</span>
+                Add New Reward
+            </button>
+</div>
+</div>
+</body></html>

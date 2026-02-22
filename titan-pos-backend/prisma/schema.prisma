@@ -1,0 +1,440 @@
+// Titan POS - PostgreSQL Schema (Prisma)
+// Compatible with Loyverse feature set + extended reports
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────
+// AUTHENTICATION & USERS
+// ─────────────────────────────────────────────
+
+enum UserRole {
+  OWNER
+  ADMIN
+  CASHIER
+  KITCHEN
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  passwordHash  String
+  name          String
+  role          UserRole  @default(CASHIER)
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  refreshTokens RefreshToken[]
+  stores        StoreEmployee[]
+  receipts      Receipt[]
+  cashSessions  CashSession[]
+  clockEntries  ClockEntry[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@map("refresh_tokens")
+}
+
+// ─────────────────────────────────────────────
+// STORES (Multi-store support)
+// ─────────────────────────────────────────────
+
+model Store {
+  id          String   @id @default(uuid())
+  name        String
+  address     String?
+  phone       String?
+  email       String?
+  taxNumber   String?
+  currency    String   @default("USD")
+  timezone    String   @default("UTC")
+  logoUrl     String?
+  receiptNote String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  employees    StoreEmployee[]
+  items        StoreItem[]
+  receipts     Receipt[]
+  cashSessions CashSession[]
+  taxes        Tax[]
+  printers     Printer[]
+
+  @@map("stores")
+}
+
+model StoreEmployee {
+  id        String   @id @default(uuid())
+  storeId   String
+  userId    String
+  store     Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pin       String?  // 4-digit PIN for quick login at POS
+  createdAt DateTime @default(now())
+
+  @@unique([storeId, userId])
+  @@map("store_employees")
+}
+
+// ─────────────────────────────────────────────
+// CATALOG: CATEGORIES, ITEMS, VARIANTS, MODIFIERS
+// ─────────────────────────────────────────────
+
+model Category {
+  id        String    @id @default(uuid())
+  name      String
+  color     String    @default("#E53935")
+  imageUrl  String?
+  sortOrder Int       @default(0)
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  items Item[]
+
+  @@map("categories")
+}
+
+model Item {
+  id          String    @id @default(uuid())
+  name        String
+  description String?
+  imageUrl    String?
+  categoryId  String?
+  category    Category? @relation(fields: [categoryId], references: [id])
+  taxId       String?
+  tax         Tax?      @relation(fields: [taxId], references: [id])
+  isActive    Boolean   @default(true)
+  isFavorite  Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  variants    ItemVariant[]
+  modifiers   ItemModifierGroup[]
+  storeItems  StoreItem[]
+  receiptLines ReceiptLine[]
+
+  @@map("items")
+}
+
+model ItemVariant {
+  id        String    @id @default(uuid())
+  itemId    String
+  item      Item      @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  name      String    // e.g. "Small", "Large", "Red", "Blue"
+  sku       String?   @unique
+  barcode   String?
+  cost      Decimal   @default(0) @db.Decimal(10, 2)
+  price     Decimal   @default(0) @db.Decimal(10, 2)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  storeItems   StoreItem[]
+  receiptLines ReceiptLine[]
+
+  @@map("item_variants")
+}
+
+model ModifierGroup {
+  id           String     @id @default(uuid())
+  name         String
+  isRequired   Boolean    @default(false)
+  allowMultiple Boolean   @default(false)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  modifiers    Modifier[]
+  itemGroups   ItemModifierGroup[]
+
+  @@map("modifier_groups")
+}
+
+model Modifier {
+  id             String        @id @default(uuid())
+  groupId        String
+  group          ModifierGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  name           String
+  priceAdjustment Decimal     @default(0) @db.Decimal(10, 2)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  receiptLineModifiers ReceiptLineModifier[]
+
+  @@map("modifiers")
+}
+
+model ItemModifierGroup {
+  itemId  String
+  groupId String
+  item    Item          @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  group   ModifierGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@id([itemId, groupId])
+  @@map("item_modifier_groups")
+}
+
+// ─────────────────────────────────────────────
+// STORE ITEMS: Per-store price & stock
+// ─────────────────────────────────────────────
+
+model StoreItem {
+  id               String      @id @default(uuid())
+  storeId          String
+  itemId           String
+  variantId        String?
+  store            Store       @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  item             Item        @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  variant          ItemVariant? @relation(fields: [variantId], references: [id])
+  price            Decimal     @default(0) @db.Decimal(10, 2)
+  cost             Decimal     @default(0) @db.Decimal(10, 2)
+  stock            Decimal     @default(0) @db.Decimal(10, 3)
+  lowStockAlert    Decimal?    @db.Decimal(10, 3)
+  trackInventory   Boolean     @default(true)
+  updatedAt        DateTime    @updatedAt
+
+  @@unique([storeId, itemId, variantId])
+  @@map("store_items")
+}
+
+// ─────────────────────────────────────────────
+// TAXES
+// ─────────────────────────────────────────────
+
+enum TaxType {
+  PERCENTAGE
+  FIXED
+}
+
+model Tax {
+  id          String   @id @default(uuid())
+  storeId     String
+  store       Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  name        String
+  rate        Decimal  @db.Decimal(6, 4) // e.g. 0.1600 = 16%
+  type        TaxType  @default(PERCENTAGE)
+  isInclusive Boolean  @default(false)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  items Item[]
+
+  @@map("taxes")
+}
+
+// ─────────────────────────────────────────────
+// CUSTOMERS & LOYALTY
+// ─────────────────────────────────────────────
+
+model Customer {
+  id             String    @id @default(uuid())
+  name           String
+  email          String?
+  phone          String?
+  loyaltyPoints  Int       @default(0)
+  totalSpent     Decimal   @default(0) @db.Decimal(12, 2)
+  visitCount     Int       @default(0)
+  notes          String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  deletedAt      DateTime?
+
+  receipts Receipt[]
+
+  @@map("customers")
+}
+
+// ─────────────────────────────────────────────
+// RECEIPTS (Sales)
+// ─────────────────────────────────────────────
+
+enum ReceiptStatus {
+  COMPLETED
+  REFUNDED
+  VOIDED
+}
+
+enum PaymentType {
+  CASH
+  CARD
+  TRANSFER
+  LOYALTY_POINTS
+  OTHER
+}
+
+model Receipt {
+  id              String        @id @default(uuid())
+  receiptNumber   String        @unique
+  storeId         String
+  userId          String
+  customerId      String?
+  cashSessionId   String?
+  store           Store         @relation(fields: [storeId], references: [id])
+  user            User          @relation(fields: [userId], references: [id])
+  customer        Customer?     @relation(fields: [customerId], references: [id])
+  cashSession     CashSession?  @relation(fields: [cashSessionId], references: [id])
+  status          ReceiptStatus @default(COMPLETED)
+  subtotal        Decimal       @db.Decimal(12, 2)
+  discountAmount  Decimal       @default(0) @db.Decimal(12, 2)
+  taxAmount       Decimal       @default(0) @db.Decimal(12, 2)
+  total           Decimal       @db.Decimal(12, 2)
+  note            String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  // Sync
+  localId         String?       @unique  // WatermelonDB local UUID
+  syncedAt        DateTime?
+
+  lines           ReceiptLine[]
+  payments        Payment[]
+  refund          Receipt?      @relation("ReceiptRefund", fields: [refundOfId], references: [id])
+  refundOfId      String?
+  refundedBy      Receipt[]     @relation("ReceiptRefund")
+
+  @@map("receipts")
+}
+
+model ReceiptLine {
+  id             String      @id @default(uuid())
+  receiptId      String
+  itemId         String
+  variantId      String?
+  receipt        Receipt     @relation(fields: [receiptId], references: [id], onDelete: Cascade)
+  item           Item        @relation(fields: [itemId], references: [id])
+  variant        ItemVariant? @relation(fields: [variantId], references: [id])
+  name           String      // snapshot of item name at time of sale
+  quantity       Decimal     @db.Decimal(10, 3)
+  unitPrice      Decimal     @db.Decimal(10, 2)
+  discountAmount Decimal     @default(0) @db.Decimal(10, 2)
+  taxAmount      Decimal     @default(0) @db.Decimal(10, 2)
+  lineTotal      Decimal     @db.Decimal(12, 2)
+
+  modifiers      ReceiptLineModifier[]
+
+  @@map("receipt_lines")
+}
+
+model ReceiptLineModifier {
+  id           String       @id @default(uuid())
+  lineId       String
+  modifierId   String
+  line         ReceiptLine  @relation(fields: [lineId], references: [id], onDelete: Cascade)
+  modifier     Modifier     @relation(fields: [modifierId], references: [id])
+  name         String       // snapshot of modifier name
+  priceAdded   Decimal      @db.Decimal(10, 2)
+
+  @@map("receipt_line_modifiers")
+}
+
+model Payment {
+  id          String      @id @default(uuid())
+  receiptId   String
+  receipt     Receipt     @relation(fields: [receiptId], references: [id], onDelete: Cascade)
+  type        PaymentType
+  amount      Decimal     @db.Decimal(12, 2)
+  note        String?
+  createdAt   DateTime    @default(now())
+
+  @@map("payments")
+}
+
+// ─────────────────────────────────────────────
+// CASH SESSIONS
+// ─────────────────────────────────────────────
+
+enum CashSessionStatus {
+  OPEN
+  CLOSED
+}
+
+model CashSession {
+  id              String             @id @default(uuid())
+  storeId         String
+  userId          String
+  store           Store              @relation(fields: [storeId], references: [id])
+  user            User               @relation(fields: [userId], references: [id])
+  status          CashSessionStatus  @default(OPEN)
+  openingBalance  Decimal            @db.Decimal(12, 2)
+  closingBalance  Decimal?           @db.Decimal(12, 2)
+  openedAt        DateTime           @default(now())
+  closedAt        DateTime?
+  note            String?
+
+  receipts        Receipt[]
+
+  @@map("cash_sessions")
+}
+
+// ─────────────────────────────────────────────
+// EMPLOYEE CLOCK
+// ─────────────────────────────────────────────
+
+model ClockEntry {
+  id         String    @id @default(uuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id])
+  clockIn    DateTime  @default(now())
+  clockOut   DateTime?
+
+  @@map("clock_entries")
+}
+
+// ─────────────────────────────────────────────
+// HARDWARE
+// ─────────────────────────────────────────────
+
+enum PrinterType {
+  BLUETOOTH
+  WIFI
+  USB
+}
+
+model Printer {
+  id        String      @id @default(uuid())
+  storeId   String
+  store     Store       @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  name      String
+  type      PrinterType
+  address   String      // MAC address (BT) or IP (WiFi)
+  isDefault Boolean     @default(false)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@map("printers")
+}
+
+// ─────────────────────────────────────────────
+// SYNC (WatermelonDB protocol)
+// ─────────────────────────────────────────────
+
+model SyncLog {
+  id        String   @id @default(uuid())
+  deviceId  String
+  storeId   String
+  pulledAt  DateTime?
+  pushedAt  DateTime?
+  createdAt DateTime @default(now())
+
+  @@map("sync_logs")
+}

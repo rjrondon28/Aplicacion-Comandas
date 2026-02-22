@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Advanced Product Configuration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#5d53ea", // Indigo
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#020617", // Slate 950
+                        "surface-dark": "#0f172a", // Slate 900
+                        "border-dark": "#1e293b", // Slate 800
+                        "text-secondary": "#94a3b8", // Slate 400
+                        "danger": "#ef4444", 
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem", 
+                        "lg": "0.75rem", // 12px
+                        "xl": "1rem", 
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: max(884px, 100dvh);
+        }::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155; 
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display antialiased min-h-screen flex justify-center">
+<div class="relative w-full max-w-md mx-auto h-full min-h-screen flex flex-col bg-background-light dark:bg-background-dark">
+<header class="sticky top-0 z-50 flex items-center justify-between px-4 py-4 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md border-b border-slate-200 dark:border-border-dark">
+<button class="text-base font-medium text-slate-500 dark:text-text-secondary hover:text-slate-800 dark:hover:text-white transition-colors">
+                Cancel
+            </button>
+<h1 class="text-lg font-bold text-slate-900 dark:text-white">Edit Product</h1>
+<button class="text-base font-bold text-primary hover:text-primary/80 transition-colors">
+                Save
+            </button>
+</header>
+<main class="flex-1 overflow-y-auto p-4 space-y-6 pb-12">
+<div class="flex flex-col items-center justify-center py-2">
+<div class="group relative flex h-32 w-32 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 dark:border-border-dark bg-white dark:bg-surface-dark transition-all hover:border-primary/50 hover:bg-slate-50 dark:hover:bg-slate-800">
+<div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary mb-2">
+<span class="material-symbols-outlined text-2xl">add_a_photo</span>
+</div>
+<div class="absolute -bottom-2 -right-2 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white shadow-lg ring-4 ring-background-light dark:ring-background-dark">
+<span class="material-symbols-outlined text-sm font-bold">add</span>
+</div>
+</div>
+<p class="mt-3 text-sm font-medium text-primary">Change photo</p>
+</div>
+<section class="space-y-4">
+<h3 class="px-1 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-text-secondary">Configuration</h3>
+<div class="overflow-hidden rounded-lg bg-white dark:bg-surface-dark shadow-sm ring-1 ring-inset ring-slate-200 dark:ring-border-dark divide-y divide-slate-100 dark:divide-border-dark">
+<div class="flex items-center justify-between p-4">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-slate-900 dark:text-white">Product Type</span>
+<span class="text-xs text-slate-500 dark:text-text-secondary">Composite items contain other products</span>
+</div>
+<div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-1">
+<button class="px-3 py-1.5 rounded-md text-xs font-medium bg-white dark:bg-slate-600 text-slate-900 dark:text-white shadow-sm transition-all">Standard</button>
+<button class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Composite</button>
+</div>
+</div>
+<div class="flex items-center justify-between p-4">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-slate-900 dark:text-white">Sales Unit</span>
+<span class="text-xs text-slate-500 dark:text-text-secondary">How this item is sold</span>
+</div>
+<div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-1">
+<button class="px-3 py-1.5 rounded-md text-xs font-medium bg-white dark:bg-slate-600 text-slate-900 dark:text-white shadow-sm transition-all">Unit</button>
+<button class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Weight</button>
+</div>
+</div>
+</div>
+</section>
+<section class="space-y-4">
+<h3 class="px-1 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-text-secondary">Basic Information</h3>
+<div class="space-y-3">
+<div class="group relative">
+<label class="absolute left-4 top-2 text-xs font-medium text-slate-500 dark:text-text-secondary transition-all group-focus-within:text-primary" for="product-name">Product Name</label>
+<input class="peer block w-full rounded-lg border-0 bg-white dark:bg-surface-dark px-4 pb-2.5 pt-7 text-sm text-slate-900 dark:text-white shadow-sm ring-1 ring-inset ring-slate-200 dark:ring-border-dark placeholder:text-transparent focus:ring-2 focus:ring-inset focus:ring-primary dark:focus:ring-primary" id="product-name" placeholder="Product Name" type="text" value="Premium Wool Sweater"/>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="group relative">
+<label class="absolute left-4 top-2 text-xs font-medium text-slate-500 dark:text-text-secondary transition-all group-focus-within:text-primary" for="sku">SKU</label>
+<input class="peer block w-full rounded-lg border-0 bg-white dark:bg-surface-dark px-4 pb-2.5 pt-7 text-sm font-mono text-slate-900 dark:text-white shadow-sm ring-1 ring-inset ring-slate-200 dark:ring-border-dark placeholder:text-transparent focus:ring-2 focus:ring-inset focus:ring-primary dark:focus:ring-primary uppercase" id="sku" placeholder="SKU" type="text" value="WS-2024-BLK"/>
+</div>
+<div class="relative group">
+<label class="absolute left-4 top-2 text-xs font-medium text-slate-500 dark:text-text-secondary pointer-events-none z-10 transition-all group-focus-within:text-primary" for="category">Category</label>
+<select class="peer block w-full appearance-none rounded-lg border-0 bg-white dark:bg-surface-dark px-4 pb-2.5 pt-7 text-sm text-slate-900 dark:text-white shadow-sm ring-1 ring-inset ring-slate-200 dark:ring-border-dark focus:ring-2 focus:ring-inset focus:ring-primary dark:focus:ring-primary" id="category">
+<option>Apparel</option>
+<option>Accessories</option>
+<option>Home Goods</option>
+<option>Digital</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 pt-4 text-slate-500 dark:text-text-secondary">
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</div>
+</div>
+</div>
+<div class="relative">
+<textarea class="block w-full rounded-lg border-0 bg-white dark:bg-surface-dark p-4 text-sm text-slate-900 dark:text-white shadow-sm ring-1 ring-inset ring-slate-200 dark:ring-border-dark placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-primary dark:focus:ring-primary resize-none" id="description" placeholder="Enter a detailed description of the product..." rows="3"></textarea>
+</div>
+</div>
+</section>
+<section class="space-y-4">
+<h3 class="px-1 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-text-secondary">Financials</h3>
+<div class="grid grid-cols-2 gap-3">
+<div class="group relative">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 pt-4">
+<span class="text-slate-500 dark:text-text-secondary font-mono">$</span>
+</div>
+<label class="absolute left-4 top-2 text-xs font-medium text-slate-500 dark:text-text-secondary transition-all group-focus-within:text-primary" for="sale-price">Sale Price</label>
+<input class="peer block w-full rounded-lg border-0 bg-white dark:bg-surface-dark pl-8 pr-4 pb-2.5 pt-7 text-sm font-mono text-slate-900 dark:text-white shadow-sm ring-1 ring-inset ring-slate-200 dark:ring-border-dark placeholder:text-transparent focus:ring-2 focus:ring-inset focus:ring-primary dark:focus:ring-primary" id="sale-price" placeholder="0.00" type="text"/>
+</div>
+<div class="group relative">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 pt-4">
+<span class="text-slate-500 dark:text-text-secondary font-mono">$</span>
+</div>
+<label class="absolute left-4 top-2 text-xs font-medium text-slate-500 dark:text-text-secondary transition-all group-focus-within:text-primary" for="cost-price">Cost Price</label>
+<input class="peer block w-full rounded-lg border-0 bg-white dark:bg-surface-dark pl-8 pr-4 pb-2.5 pt-7 text-sm font-mono text-slate-900 dark:text-white shadow-sm ring-1 ring-inset ring-slate-200 dark:ring-border-dark placeholder:text-transparent focus:ring-2 focus:ring-inset focus:ring-primary dark:focus:ring-primary" id="cost-price" placeholder="0.00" type="text"/>
+</div>
+</div>
+<div class="relative group">
+<label class="absolute left-4 top-2 text-xs font-medium text-slate-500 dark:text-text-secondary pointer-events-none z-10 transition-all group-focus-within:text-primary" for="tax-rate">Tax Rate</label>
+<select class="peer block w-full appearance-none rounded-lg border-0 bg-white dark:bg-surface-dark px-4 pb-2.5 pt-7 text-sm text-slate-900 dark:text-white shadow-sm ring-1 ring-inset ring-slate-200 dark:ring-border-dark focus:ring-2 focus:ring-inset focus:ring-primary dark:focus:ring-primary" id="tax-rate">
+<option>Default Tax (8.25%)</option>
+<option>Reduced Rate (5.00%)</option>
+<option>Zero Rated (0.00%)</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 pt-4 text-slate-500 dark:text-text-secondary">
+<span class="material-symbols-outlined text-lg">percent</span>
+</div>
+</div>
+</section>
+<section class="space-y-4">
+<div class="flex items-center justify-between px-1">
+<h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-text-secondary">Variants</h3>
+<button class="text-xs font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">add</span> Add Variant
+                    </button>
+</div>
+<div class="overflow-hidden rounded-lg bg-white dark:bg-surface-dark shadow-sm ring-1 ring-inset ring-slate-200 dark:ring-border-dark">
+<div class="grid grid-cols-12 gap-2 border-b border-slate-100 dark:border-border-dark bg-slate-50/50 dark:bg-slate-800/50 px-4 py-2 text-xs font-medium text-slate-500 dark:text-text-secondary">
+<div class="col-span-5">Attribute</div>
+<div class="col-span-4">SKU Suffix</div>
+<div class="col-span-3 text-right">Price</div>
+</div>
+<div class="group grid grid-cols-12 gap-2 items-center px-4 py-3 border-b border-slate-100 dark:border-border-dark hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer">
+<div class="col-span-5 flex items-center gap-2">
+<div class="h-6 w-6 rounded bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-600 dark:text-slate-300">S</div>
+<span class="text-sm text-slate-900 dark:text-white font-medium">Small / Black</span>
+</div>
+<div class="col-span-4">
+<span class="text-xs font-mono text-slate-500 dark:text-text-secondary">-SM-BLK</span>
+</div>
+<div class="col-span-3 text-right">
+<span class="text-sm font-mono text-slate-900 dark:text-white">$89.00</span>
+</div>
+</div>
+<div class="group grid grid-cols-12 gap-2 items-center px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer">
+<div class="col-span-5 flex items-center gap-2">
+<div class="h-6 w-6 rounded bg-slate-200 dark:bg-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-600 dark:text-slate-300">M</div>
+<span class="text-sm text-slate-900 dark:text-white font-medium">Medium / Black</span>
+</div>
+<div class="col-span-4">
+<span class="text-xs font-mono text-slate-500 dark:text-text-secondary">-MD-BLK</span>
+</div>
+<div class="col-span-3 text-right">
+<span class="text-sm font-mono text-slate-900 dark:text-white">$89.00</span>
+</div>
+</div>
+</div>
+</section>
+<section class="space-y-4">
+<h3 class="px-1 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-text-secondary">Linked Options</h3>
+<div class="grid grid-cols-1 gap-3">
+<div class="relative group">
+<label class="absolute left-4 top-2 text-xs font-medium text-slate-500 dark:text-text-secondary pointer-events-none z-10 transition-all group-focus-within:text-primary" for="modifiers">Modifier Groups</label>
+<select class="peer block w-full appearance-none rounded-lg border-0 bg-white dark:bg-surface-dark px-4 pb-2.5 pt-7 text-sm text-slate-900 dark:text-white shadow-sm ring-1 ring-inset ring-slate-200 dark:ring-border-dark focus:ring-2 focus:ring-inset focus:ring-primary dark:focus:ring-primary" id="modifiers">
+<option>None</option>
+<option>Clothing Adjustments</option>
+<option>Gift Wrapping</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 pt-4 text-slate-500 dark:text-text-secondary">
+<span class="material-symbols-outlined text-lg">tune</span>
+</div>
+</div>
+<div class="relative group">
+<label class="absolute left-4 top-2 text-xs font-medium text-slate-500 dark:text-text-secondary pointer-events-none z-10 transition-all group-focus-within:text-primary" for="discounts">Applicable Discounts</label>
+<select class="peer block w-full appearance-none rounded-lg border-0 bg-white dark:bg-surface-dark px-4 pb-2.5 pt-7 text-sm text-slate-900 dark:text-white shadow-sm ring-1 ring-inset ring-slate-200 dark:ring-border-dark focus:ring-2 focus:ring-inset focus:ring-primary dark:focus:ring-primary" id="discounts">
+<option>All Discounts</option>
+<option>Staff Only</option>
+<option>Seasonal Sale</option>
+<option>No Discounts</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 pt-4 text-slate-500 dark:text-text-secondary">
+<span class="material-symbols-outlined text-lg">sell</span>
+</div>
+</div>
+</div>
+</section>
+<section class="space-y-4">
+<h3 class="px-1 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-text-secondary">Inventory</h3>
+<div class="overflow-hidden rounded-lg bg-white dark:bg-surface-dark shadow-sm ring-1 ring-inset ring-slate-200 dark:ring-border-dark">
+<div class="flex items-center justify-between border-b border-slate-100 dark:border-border-dark p-4">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-slate-900 dark:text-white">Track Stock</span>
+<span class="text-xs text-slate-500 dark:text-text-secondary">Enable inventory management</span>
+</div>
+<label class="relative inline-flex cursor-pointer items-center" for="stock-toggle">
+<input checked="" class="peer sr-only" id="stock-toggle" type="checkbox"/>
+<div class="h-6 w-11 rounded-full bg-slate-200 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:border after:border-gray-300 after:transition-all after:content-[''] peer-checked:bg-primary peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none dark:bg-slate-700 dark:border-gray-600"></div>
+</label>
+</div>
+<div class="flex items-center justify-between border-b border-slate-100 dark:border-border-dark p-4 bg-slate-50 dark:bg-slate-800/30">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-slate-900 dark:text-white">Advanced Inventory</span>
+<span class="text-xs text-slate-500 dark:text-text-secondary">Multi-location &amp; batch tracking</span>
+</div>
+<label class="relative inline-flex cursor-pointer items-center" for="adv-inv-toggle">
+<input class="peer sr-only" id="adv-inv-toggle" type="checkbox"/>
+<div class="h-6 w-11 rounded-full bg-slate-200 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:border after:border-gray-300 after:transition-all after:content-[''] peer-checked:bg-primary peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none dark:bg-slate-700 dark:border-gray-600"></div>
+</label>
+</div>
+<div class="grid grid-cols-2 divide-x divide-slate-100 dark:divide-border-dark">
+<div class="group relative p-0">
+<label class="absolute left-4 top-2 text-xs font-medium text-slate-500 dark:text-text-secondary transition-all group-focus-within:text-primary" for="quantity">Quantity</label>
+<input class="peer block w-full border-0 bg-transparent px-4 pb-2.5 pt-7 text-sm font-mono text-slate-900 dark:text-white focus:ring-0 placeholder:text-transparent" id="quantity" placeholder="0" type="number"/>
+</div>
+<div class="group relative p-0">
+<label class="absolute left-4 top-2 text-xs font-medium text-slate-500 dark:text-text-secondary transition-all group-focus-within:text-primary" for="low-stock">Low Stock Alert</label>
+<input class="peer block w-full border-0 bg-transparent px-4 pb-2.5 pt-7 text-sm font-mono text-slate-900 dark:text-white focus:ring-0 placeholder:text-transparent" id="low-stock" placeholder="0" type="number"/>
+</div>
+</div>
+</div>
+</section>
+<div class="h-12"></div>
+</main>
+</div>
+
+</body></html>

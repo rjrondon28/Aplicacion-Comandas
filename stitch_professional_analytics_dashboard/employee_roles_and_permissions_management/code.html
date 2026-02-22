@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>POS Login and PIN Access</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f46e5", // Indigo 600
+                        "primary-dark": "#4338ca", // Indigo 700
+                        "slate-950": "#020617",
+                        "slate-900": "#0f172a",
+                        "slate-800": "#1e293b",
+                    },
+                    fontFamily: {
+                        "sans": ["Inter", "sans-serif"],
+                    },
+                    boxShadow: {
+                        'key': '0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.15)',
+                        'key-active': 'inset 0 2px 4px 0 rgba(0, 0, 0, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .pin-dot {
+            transition: all 0.2s ease-in-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-slate-950 text-white min-h-screen flex flex-col items-center justify-between p-6">
+<div class="w-full flex flex-col items-center mt-10 space-y-8">
+<div class="w-20 h-20 bg-slate-900 rounded-2xl flex items-center justify-center shadow-lg border border-slate-800">
+<span class="material-symbols-outlined text-4xl text-primary">storefront</span>
+</div>
+<div class="text-center space-y-2">
+<h1 class="text-2xl font-semibold tracking-tight text-white">Welcome back</h1>
+<p class="text-slate-400 font-medium">Coffee &amp; Co. Downtown</p>
+</div>
+</div>
+<div class="w-full max-w-xs flex flex-col items-center gap-12 mb-8">
+<div class="flex items-center gap-6">
+<div class="w-4 h-4 rounded-full bg-primary shadow-[0_0_12px_rgba(79,70,229,0.5)] pin-dot"></div>
+<div class="w-4 h-4 rounded-full bg-primary shadow-[0_0_12px_rgba(79,70,229,0.5)] pin-dot"></div>
+<div class="w-4 h-4 rounded-full bg-slate-800 border border-slate-700 pin-dot"></div>
+<div class="w-4 h-4 rounded-full bg-slate-800 border border-slate-700 pin-dot"></div>
+</div>
+<div class="grid grid-cols-3 gap-x-6 gap-y-6 w-full">
+<button class="h-20 w-20 rounded-full bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-2xl font-semibold text-white shadow-key active:shadow-key-active transition-all flex items-center justify-center border border-slate-800/50">1</button>
+<button class="h-20 w-20 rounded-full bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-2xl font-semibold text-white shadow-key active:shadow-key-active transition-all flex items-center justify-center border border-slate-800/50">2</button>
+<button class="h-20 w-20 rounded-full bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-2xl font-semibold text-white shadow-key active:shadow-key-active transition-all flex items-center justify-center border border-slate-800/50">3</button>
+<button class="h-20 w-20 rounded-full bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-2xl font-semibold text-white shadow-key active:shadow-key-active transition-all flex items-center justify-center border border-slate-800/50">4</button>
+<button class="h-20 w-20 rounded-full bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-2xl font-semibold text-white shadow-key active:shadow-key-active transition-all flex items-center justify-center border border-slate-800/50">5</button>
+<button class="h-20 w-20 rounded-full bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-2xl font-semibold text-white shadow-key active:shadow-key-active transition-all flex items-center justify-center border border-slate-800/50">6</button>
+<button class="h-20 w-20 rounded-full bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-2xl font-semibold text-white shadow-key active:shadow-key-active transition-all flex items-center justify-center border border-slate-800/50">7</button>
+<button class="h-20 w-20 rounded-full bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-2xl font-semibold text-white shadow-key active:shadow-key-active transition-all flex items-center justify-center border border-slate-800/50">8</button>
+<button class="h-20 w-20 rounded-full bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-2xl font-semibold text-white shadow-key active:shadow-key-active transition-all flex items-center justify-center border border-slate-800/50">9</button>
+<div class="h-20 w-20 flex items-center justify-center">
+</div>
+<button class="h-20 w-20 rounded-full bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-2xl font-semibold text-white shadow-key active:shadow-key-active transition-all flex items-center justify-center border border-slate-800/50">0</button>
+<button class="h-20 w-20 rounded-full hover:bg-slate-800 active:bg-slate-950 text-slate-400 hover:text-white transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">backspace</span>
+</button>
+</div>
+</div>
+<div class="w-full flex flex-col items-center gap-6 mb-4">
+<a class="text-sm font-medium text-slate-400 hover:text-white transition-colors" href="#">Forgot PIN?</a>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg text-rose-500 hover:bg-rose-500/10 transition-colors">
+<span class="material-symbols-outlined text-[20px]">emergency</span>
+<span class="text-sm font-semibold tracking-wide uppercase">Emergency Call</span>
+</button>
+</div>
+
+</body></html>

@@ -1,0 +1,262 @@
+import { ReceiptsService } from './receipts.service';
+import { CreateReceiptDto, RefundReceiptDto } from './dto/receipt.dto';
+export declare class ReceiptsController {
+    private service;
+    constructor(service: ReceiptsService);
+    create(dto: CreateReceiptDto, req: any): Promise<{
+        user: {
+            id: string;
+            name: string;
+        };
+        customer: {
+            id: string;
+            email: string | null;
+            name: string;
+            createdAt: Date;
+            updatedAt: Date;
+            phone: string | null;
+            deletedAt: Date | null;
+            loyaltyPoints: number;
+            totalSpent: import("@prisma/client/runtime/library").Decimal;
+            visitCount: number;
+            notes: string | null;
+        } | null;
+        lines: ({
+            item: {
+                id: string;
+                name: string;
+                isActive: boolean;
+                createdAt: Date;
+                updatedAt: Date;
+                description: string | null;
+                imageUrl: string | null;
+                categoryId: string | null;
+                taxId: string | null;
+                isFavorite: boolean;
+                deletedAt: Date | null;
+            };
+            modifiers: {
+                id: string;
+                name: string;
+                priceAdded: import("@prisma/client/runtime/library").Decimal;
+                modifierId: string;
+                lineId: string;
+            }[];
+            variant: {
+                id: string;
+                name: string;
+                createdAt: Date;
+                updatedAt: Date;
+                sku: string | null;
+                barcode: string | null;
+                price: import("@prisma/client/runtime/library").Decimal;
+                cost: import("@prisma/client/runtime/library").Decimal;
+                deletedAt: Date | null;
+                itemId: string;
+            } | null;
+        } & {
+            id: string;
+            name: string;
+            itemId: string;
+            variantId: string | null;
+            quantity: import("@prisma/client/runtime/library").Decimal;
+            unitPrice: import("@prisma/client/runtime/library").Decimal;
+            discountAmount: import("@prisma/client/runtime/library").Decimal;
+            taxAmount: import("@prisma/client/runtime/library").Decimal;
+            lineTotal: import("@prisma/client/runtime/library").Decimal;
+            receiptId: string;
+        })[];
+        payments: {
+            id: string;
+            createdAt: Date;
+            type: import(".prisma/client").$Enums.PaymentType;
+            amount: import("@prisma/client/runtime/library").Decimal;
+            note: string | null;
+            receiptId: string;
+        }[];
+    } & {
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        storeId: string;
+        userId: string;
+        note: string | null;
+        discountAmount: import("@prisma/client/runtime/library").Decimal;
+        customerId: string | null;
+        cashSessionId: string | null;
+        localId: string | null;
+        taxAmount: import("@prisma/client/runtime/library").Decimal;
+        receiptNumber: string;
+        status: import(".prisma/client").$Enums.ReceiptStatus;
+        subtotal: import("@prisma/client/runtime/library").Decimal;
+        total: import("@prisma/client/runtime/library").Decimal;
+        syncedAt: Date | null;
+        refundOfId: string | null;
+    }>;
+    findAll(storeId: string, from?: string, to?: string, limit?: number, offset?: number): import(".prisma/client").Prisma.PrismaPromise<({
+        user: {
+            id: string;
+            name: string;
+        };
+        customer: {
+            id: string;
+            email: string | null;
+            name: string;
+            createdAt: Date;
+            updatedAt: Date;
+            phone: string | null;
+            deletedAt: Date | null;
+            loyaltyPoints: number;
+            totalSpent: import("@prisma/client/runtime/library").Decimal;
+            visitCount: number;
+            notes: string | null;
+        } | null;
+        lines: {
+            id: string;
+            name: string;
+            itemId: string;
+            variantId: string | null;
+            quantity: import("@prisma/client/runtime/library").Decimal;
+            unitPrice: import("@prisma/client/runtime/library").Decimal;
+            discountAmount: import("@prisma/client/runtime/library").Decimal;
+            taxAmount: import("@prisma/client/runtime/library").Decimal;
+            lineTotal: import("@prisma/client/runtime/library").Decimal;
+            receiptId: string;
+        }[];
+        payments: {
+            id: string;
+            createdAt: Date;
+            type: import(".prisma/client").$Enums.PaymentType;
+            amount: import("@prisma/client/runtime/library").Decimal;
+            note: string | null;
+            receiptId: string;
+        }[];
+    } & {
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        storeId: string;
+        userId: string;
+        note: string | null;
+        discountAmount: import("@prisma/client/runtime/library").Decimal;
+        customerId: string | null;
+        cashSessionId: string | null;
+        localId: string | null;
+        taxAmount: import("@prisma/client/runtime/library").Decimal;
+        receiptNumber: string;
+        status: import(".prisma/client").$Enums.ReceiptStatus;
+        subtotal: import("@prisma/client/runtime/library").Decimal;
+        total: import("@prisma/client/runtime/library").Decimal;
+        syncedAt: Date | null;
+        refundOfId: string | null;
+    })[]>;
+    findOne(id: string): Promise<{
+        user: {
+            id: string;
+            name: string;
+        };
+        customer: {
+            id: string;
+            email: string | null;
+            name: string;
+            createdAt: Date;
+            updatedAt: Date;
+            phone: string | null;
+            deletedAt: Date | null;
+            loyaltyPoints: number;
+            totalSpent: import("@prisma/client/runtime/library").Decimal;
+            visitCount: number;
+            notes: string | null;
+        } | null;
+        lines: ({
+            item: {
+                id: string;
+                name: string;
+                isActive: boolean;
+                createdAt: Date;
+                updatedAt: Date;
+                description: string | null;
+                imageUrl: string | null;
+                categoryId: string | null;
+                taxId: string | null;
+                isFavorite: boolean;
+                deletedAt: Date | null;
+            };
+            modifiers: {
+                id: string;
+                name: string;
+                priceAdded: import("@prisma/client/runtime/library").Decimal;
+                modifierId: string;
+                lineId: string;
+            }[];
+            variant: {
+                id: string;
+                name: string;
+                createdAt: Date;
+                updatedAt: Date;
+                sku: string | null;
+                barcode: string | null;
+                price: import("@prisma/client/runtime/library").Decimal;
+                cost: import("@prisma/client/runtime/library").Decimal;
+                deletedAt: Date | null;
+                itemId: string;
+            } | null;
+        } & {
+            id: string;
+            name: string;
+            itemId: string;
+            variantId: string | null;
+            quantity: import("@prisma/client/runtime/library").Decimal;
+            unitPrice: import("@prisma/client/runtime/library").Decimal;
+            discountAmount: import("@prisma/client/runtime/library").Decimal;
+            taxAmount: import("@prisma/client/runtime/library").Decimal;
+            lineTotal: import("@prisma/client/runtime/library").Decimal;
+            receiptId: string;
+        })[];
+        payments: {
+            id: string;
+            createdAt: Date;
+            type: import(".prisma/client").$Enums.PaymentType;
+            amount: import("@prisma/client/runtime/library").Decimal;
+            note: string | null;
+            receiptId: string;
+        }[];
+    } & {
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        storeId: string;
+        userId: string;
+        note: string | null;
+        discountAmount: import("@prisma/client/runtime/library").Decimal;
+        customerId: string | null;
+        cashSessionId: string | null;
+        localId: string | null;
+        taxAmount: import("@prisma/client/runtime/library").Decimal;
+        receiptNumber: string;
+        status: import(".prisma/client").$Enums.ReceiptStatus;
+        subtotal: import("@prisma/client/runtime/library").Decimal;
+        total: import("@prisma/client/runtime/library").Decimal;
+        syncedAt: Date | null;
+        refundOfId: string | null;
+    }>;
+    refund(id: string, dto: RefundReceiptDto, req: any): Promise<{
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        storeId: string;
+        userId: string;
+        note: string | null;
+        discountAmount: import("@prisma/client/runtime/library").Decimal;
+        customerId: string | null;
+        cashSessionId: string | null;
+        localId: string | null;
+        taxAmount: import("@prisma/client/runtime/library").Decimal;
+        receiptNumber: string;
+        status: import(".prisma/client").$Enums.ReceiptStatus;
+        subtotal: import("@prisma/client/runtime/library").Decimal;
+        total: import("@prisma/client/runtime/library").Decimal;
+        syncedAt: Date | null;
+        refundOfId: string | null;
+    }>;
+}
