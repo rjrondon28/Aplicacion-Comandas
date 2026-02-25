@@ -11,18 +11,18 @@ export declare class AuthController {
         };
     } & {
         id: string;
+        email: string | null;
         name: string;
+        isActive: boolean;
+        createdAt: Date;
+        updatedAt: Date;
         address: string | null;
         phone: string | null;
-        email: string | null;
         taxNumber: string | null;
         currency: string;
         timezone: string;
         logoUrl: string | null;
         receiptNote: string | null;
-        isActive: boolean;
-        createdAt: Date;
-        updatedAt: Date;
     })[]>;
     login(dto: LoginDto): Promise<{
         accessToken: string;
