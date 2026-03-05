@@ -11,6 +11,7 @@ const links = [
     { to: '/modifiers', icon: '⚙️', label: 'Modificadores' },
     { to: '/discounts', icon: '💰', label: 'Descuentos' },
     { to: '/reports', icon: '📈', label: 'Reportes' },
+    { to: '/receipt-config', icon: '🧾', label: 'Config. Recibo' },
     { to: '/settings', icon: '🔧', label: 'Configuración' },
 ];
 

@@ -11,7 +11,7 @@ import { useAuth } from './AuthContext';
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
 export type NotifType = 'sale' | 'stock' | 'info' | 'error';
-export interface Notification {
+export interface AppNotification {
     id: string;
     type: NotifType;
     title: string;
@@ -20,7 +20,7 @@ export interface Notification {
 }
 
 interface NotifCtx {
-    notifications: Notification[];
+    notifications: AppNotification[];
     unreadCount: number;
     dismiss: (id: string) => void;
     dismissAll: () => void;
@@ -35,12 +35,12 @@ const Ctx = createContext<NotifCtx>({
 // ── Provider ─────────────────────────────────────────────────────────────────
 export function NotificationsProvider({ children, storeId }: { children: ReactNode; storeId?: string }) {
     const { token } = useAuth();
-    const [notifications, setNotifications] = useState<Notification[]>([]);
+    const [notifications, setNotifications] = useState<AppNotification[]>([]);
     const [connected, setConnected] = useState(false);
     const socketRef = useRef<Socket | null>(null);
 
-    const push = useCallback((n: Omit<Notification, 'id' | 'ts'>) => {
-        const full: Notification = { ...n, id: crypto.randomUUID(), ts: Date.now() };
+    const push = useCallback((n: Omit<AppNotification, 'id' | 'ts'>) => {
+        const full: AppNotification = { ...n, id: crypto.randomUUID(), ts: Date.now() };
         setNotifications(prev => [full, ...prev].slice(0, 50)); // max 50 notifs
 
         // Auto-dismiss después de 6s

@@ -3,7 +3,8 @@
  * Uses NotificationsContext to show sliding toast cards and a dropdown panel.
  */
 import { useState } from 'react';
-import { useNotifications, Notification } from '../context/NotificationsContext';
+import { useNotifications } from '../context/NotificationsContext';
+import type { AppNotification } from '../context/NotificationsContext';
 
 // ── Colores por tipo ──────────────────────────────────────────────────────────
 const TYPE_COLORS: Record<string, string> = {
@@ -21,7 +22,7 @@ const TYPE_ICONS: Record<string, string> = {
 };
 
 // ── Toast individual ──────────────────────────────────────────────────────────
-function ToastCard({ n, onDismiss }: { n: Notification; onDismiss: () => void }) {
+function ToastCard({ n, onDismiss }: { n: AppNotification; onDismiss: () => void }) {
     const color = TYPE_COLORS[n.type] ?? '#64748b';
     return (
         <div style={{

@@ -12,6 +12,7 @@ import ItemsPage from './pages/Items';
 import CategoriesPage from './pages/Categories';
 import { DiscountsPage, ModifiersPage } from './pages/DiscountsModifiers';
 import ReportsPage from './pages/Reports';
+import ReceiptConfigPage from './pages/ReceiptConfig';
 import SettingsPage from './pages/Settings';
 import './index.css';
 
@@ -56,6 +57,7 @@ function ProtectedLayout() {
             <Route path="/discounts" element={<DiscountsPage />} />
             <Route path="/modifiers" element={<ModifiersPage />} />
             <Route path="/reports" element={<ReportsPage />} />
+            <Route path="/receipt-config" element={<ReceiptConfigPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

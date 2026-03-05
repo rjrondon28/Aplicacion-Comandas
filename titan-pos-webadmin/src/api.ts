@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-export const API_URL = 'http://10.0.2.2:3000/api/v1'; // emulator
-// En producción: export const API_URL = 'http://TU-IP-LOCAL:3000/api/v1';
+export const API_URL = 'http://localhost:3000/api/v1'; // webadmin corre en el mismo PC que el backend
+// Si el backend está en otro servidor: export const API_URL = 'http://TU-IP:3000/api/v1';
 
 export const api = axios.create({ baseURL: API_URL });
 

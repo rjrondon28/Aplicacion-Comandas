@@ -22,6 +22,7 @@ const employees_module_1 = require("./employees/employees.module");
 const reports_module_1 = require("./reports/reports.module");
 const sync_module_1 = require("./sync/sync.module");
 const events_gateway_1 = require("./events/events.gateway");
+const receipt_config_module_1 = require("./receipt-config/receipt-config.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -41,6 +42,7 @@ exports.AppModule = AppModule = __decorate([
             employees_module_1.EmployeesModule,
             reports_module_1.ReportsModule,
             sync_module_1.SyncModule,
+            receipt_config_module_1.ReceiptConfigModule,
         ],
         providers: [events_gateway_1.EventsGateway],
     })

@@ -13,6 +13,7 @@ import { EmployeesModule } from './employees/employees.module';
 import { ReportsModule } from './reports/reports.module';
 import { SyncModule } from './sync/sync.module';
 import { EventsGateway } from './events/events.gateway';
+import { ReceiptConfigModule } from './receipt-config/receipt-config.module';
 
 @Module({
   imports: [
@@ -29,7 +30,8 @@ import { EventsGateway } from './events/events.gateway';
     EmployeesModule,
     ReportsModule,
     SyncModule,
+    ReceiptConfigModule,
   ],
   providers: [EventsGateway],
 })
-export class AppModule {}
+export class AppModule { }

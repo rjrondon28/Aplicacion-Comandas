@@ -76,14 +76,34 @@ model Store {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  employees    StoreEmployee[]
-  items        StoreItem[]
-  receipts     Receipt[]
-  cashSessions CashSession[]
-  taxes        Tax[]
-  printers     Printer[]
+  employees     StoreEmployee[]
+  items         StoreItem[]
+  receipts      Receipt[]
+  cashSessions  CashSession[]
+  taxes         Tax[]
+  printers      Printer[]
+  receiptConfig ReceiptConfig?
 
   @@map("stores")
+}
+
+/// Configuración visual del recibo por tienda
+model ReceiptConfig {
+  id      String @id @default(uuid())
+  storeId String @unique
+  store   Store  @relation(fields: [storeId], references: [id], onDelete: Cascade)
+
+  /// JSON: [{ key: string, label: string, enabled: boolean }]
+  sections Json @default("[]")
+
+  // Overrides de texto (null = usar datos de Store)
+  headerTitle   String?  // nombre que aparece arriba, si difiere de store.name
+  footerText    String?  // pie del recibo
+  logoUrl       String?  // logo específico del recibo (override de store.logoUrl)
+
+  updatedAt DateTime @updatedAt
+
+  @@map("receipt_configs")
 }
 
 model StoreEmployee {
