@@ -1,9 +1,15 @@
 import { PrismaService } from '../prisma/prisma.service';
+import { UserRole } from '@prisma/client';
 export declare class CreateEmployeeDto {
-    email: string;
     name: string;
+    email: string;
     password: string;
-    role?: 'CASHIER' | 'ADMIN';
+    pin: string;
+    storeId: string;
+    role?: UserRole;
+}
+export declare class UpdateRoleDto {
+    role: UserRole;
 }
 export declare class EmployeesService {
     private prisma;
@@ -30,6 +36,8 @@ export declare class EmployeesService {
                 logoUrl: string | null;
                 receiptNote: string | null;
             };
+            pin: string | null;
+            storeId: string;
         } & {
             id: string;
             createdAt: Date;
@@ -38,6 +46,77 @@ export declare class EmployeesService {
             userId: string;
         })[];
     }[]>;
+    findOne(id: string): Promise<{
+        stores: ({
+            store: {
+                id: string;
+                email: string | null;
+                name: string;
+                isActive: boolean;
+                createdAt: Date;
+                updatedAt: Date;
+                address: string | null;
+                phone: string | null;
+                taxNumber: string | null;
+                currency: string;
+                timezone: string;
+                logoUrl: string | null;
+                receiptNote: string | null;
+            };
+        } & {
+            id: string;
+            createdAt: Date;
+            pin: string | null;
+            storeId: string;
+            userId: string;
+        })[];
+    } & {
+        id: string;
+        email: string;
+        passwordHash: string;
+        name: string;
+        role: import(".prisma/client").$Enums.UserRole;
+        isActive: boolean;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+    create(dto: CreateEmployeeDto): Promise<{
+        id: string;
+        email: string;
+        passwordHash: string;
+        name: string;
+        role: import(".prisma/client").$Enums.UserRole;
+        isActive: boolean;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+    updateRole(id: string, role: UserRole): Promise<{
+        id: string;
+        email: string;
+        passwordHash: string;
+        name: string;
+        role: import(".prisma/client").$Enums.UserRole;
+        isActive: boolean;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+    updatePin(userId: string, storeId: string, newPin: string): Promise<{
+        id: string;
+        createdAt: Date;
+        pin: string | null;
+        storeId: string;
+        userId: string;
+    }>;
+    deactivate(id: string): Promise<{
+        id: string;
+        email: string;
+        passwordHash: string;
+        name: string;
+        role: import(".prisma/client").$Enums.UserRole;
+        isActive: boolean;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
     clockIn(userId: string): Promise<{
         id: string;
         userId: string;
@@ -56,14 +135,4 @@ export declare class EmployeesService {
         clockIn: Date;
         clockOut: Date | null;
     }[]>;
-    deactivate(id: string): Promise<{
-        id: string;
-        email: string;
-        passwordHash: string;
-        name: string;
-        role: import(".prisma/client").$Enums.UserRole;
-        isActive: boolean;
-        createdAt: Date;
-        updatedAt: Date;
-    }>;
 }

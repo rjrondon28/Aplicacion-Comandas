@@ -12,10 +12,13 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.ReceiptsService = void 0;
 const common_1 = require("@nestjs/common");
 const prisma_service_1 = require("../prisma/prisma.service");
+const events_gateway_1 = require("../events/events.gateway");
 let ReceiptsService = class ReceiptsService {
     prisma;
-    constructor(prisma) {
+    events;
+    constructor(prisma, events) {
         this.prisma = prisma;
+        this.events = events;
     }
     async generateReceiptNumber(storeId) {
         const count = await this.prisma.receipt.count({ where: { storeId } });
@@ -106,6 +109,15 @@ let ReceiptsService = class ReceiptsService {
                 },
             });
         }
+        this.events.emitReceiptCreated(dto.storeId, {
+            id: receipt.id,
+            receiptNumber: receipt.receiptNumber,
+            total: receipt.total,
+            employee: receipt.user?.name ?? 'Desconocido',
+            itemCount: receipt.lines.length,
+            paymentType: receipt.payments?.[0]?.type ?? 'CASH',
+            createdAt: receipt.createdAt,
+        });
         return receipt;
     }
     findAll(storeId, from, to, limit = 50, offset = 0) {
@@ -160,6 +172,7 @@ let ReceiptsService = class ReceiptsService {
 exports.ReceiptsService = ReceiptsService;
 exports.ReceiptsService = ReceiptsService = __decorate([
     (0, common_1.Injectable)(),
-    __metadata("design:paramtypes", [prisma_service_1.PrismaService])
+    __metadata("design:paramtypes", [prisma_service_1.PrismaService,
+        events_gateway_1.EventsGateway])
 ], ReceiptsService);
 //# sourceMappingURL=receipts.service.js.map

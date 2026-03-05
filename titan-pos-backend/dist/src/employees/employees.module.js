@@ -8,12 +8,14 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.EmployeesModule = void 0;
 const common_1 = require("@nestjs/common");
+const core_1 = require("@nestjs/core");
 const employees_service_1 = require("./employees.service");
 const employees_controller_1 = require("./employees.controller");
+const roles_guard_1 = require("../auth/guards/roles.guard");
 let EmployeesModule = class EmployeesModule {
 };
 exports.EmployeesModule = EmployeesModule;
 exports.EmployeesModule = EmployeesModule = __decorate([
-    (0, common_1.Module)({ providers: [employees_service_1.EmployeesService], controllers: [employees_controller_1.EmployeesController] })
+    (0, common_1.Module)({ providers: [employees_service_1.EmployeesService, roles_guard_1.RolesGuard, core_1.Reflector], controllers: [employees_controller_1.EmployeesController] })
 ], EmployeesModule);
 //# sourceMappingURL=employees.module.js.map

@@ -10,10 +10,11 @@ exports.ReceiptsModule = void 0;
 const common_1 = require("@nestjs/common");
 const receipts_service_1 = require("./receipts.service");
 const receipts_controller_1 = require("./receipts.controller");
+const events_gateway_1 = require("../events/events.gateway");
 let ReceiptsModule = class ReceiptsModule {
 };
 exports.ReceiptsModule = ReceiptsModule;
 exports.ReceiptsModule = ReceiptsModule = __decorate([
-    (0, common_1.Module)({ providers: [receipts_service_1.ReceiptsService], controllers: [receipts_controller_1.ReceiptsController], exports: [receipts_service_1.ReceiptsService] })
+    (0, common_1.Module)({ providers: [receipts_service_1.ReceiptsService, events_gateway_1.EventsGateway], controllers: [receipts_controller_1.ReceiptsController], exports: [receipts_service_1.ReceiptsService] })
 ], ReceiptsModule);
 //# sourceMappingURL=receipts.module.js.map

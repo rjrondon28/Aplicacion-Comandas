@@ -56,14 +56,26 @@ export class AuthService {
         return { message: 'Logged out successfully' };
     }
 
-    async register(email: string, password: string, name: string, role: UserRole = UserRole.CASHIER) {
+    async register(email: string, password: string, name: string, storeName: string, pin: string) {
         const existing = await this.prisma.user.findUnique({ where: { email } });
-        if (existing) throw new ConflictException('Email already in use');
+        if (existing) throw new ConflictException('Este email ya está en uso');
 
         const hash = await argon2.hash(password);
-        const user = await this.prisma.user.create({
-            data: { email, passwordHash: hash, name, role },
+
+        // Transacción: crear usuario + tienda + empleado a la vez
+        const { user } = await this.prisma.$transaction(async (tx) => {
+            const user = await tx.user.create({
+                data: { email, passwordHash: hash, name, role: UserRole.OWNER, isActive: true },
+            });
+            const store = await tx.store.create({
+                data: { name: storeName, currency: 'USD' },
+            });
+            await tx.storeEmployee.create({
+                data: { userId: user.id, storeId: store.id, pin },
+            });
+            return { user, store };
         });
+
         return this.generateTokens(user.id, user.email, user.role);
     }
 

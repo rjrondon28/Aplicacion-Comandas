@@ -1,10 +1,15 @@
 import { AuthService } from './auth.service';
-import { LoginDto, RefreshTokenDto, PinLoginDto } from './dto/auth.dto';
+import { LoginDto, RefreshTokenDto, PinLoginDto, RegisterDto } from './dto/auth.dto';
 import { StoresService } from '../stores/stores.service';
 export declare class AuthController {
     private authService;
     private storesService;
     constructor(authService: AuthService, storesService: StoresService);
+    register(dto: RegisterDto): Promise<{
+        accessToken: string;
+        refreshToken: string;
+        role: import(".prisma/client").$Enums.UserRole;
+    }>;
     getPublicStores(): import(".prisma/client").Prisma.PrismaPromise<({
         _count: {
             employees: number;

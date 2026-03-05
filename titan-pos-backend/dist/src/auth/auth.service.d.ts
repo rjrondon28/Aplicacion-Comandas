@@ -2,7 +2,6 @@ import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from '../prisma/prisma.service';
 import { LoginDto, PinLoginDto } from './dto/auth.dto';
 import { ConfigService } from '@nestjs/config';
-import { UserRole } from '@prisma/client';
 export declare class AuthService {
     private prisma;
     private jwt;
@@ -26,7 +25,7 @@ export declare class AuthService {
     logout(userId: string): Promise<{
         message: string;
     }>;
-    register(email: string, password: string, name: string, role?: UserRole): Promise<{
+    register(email: string, password: string, name: string, storeName: string, pin: string): Promise<{
         accessToken: string;
         refreshToken: string;
         role: import(".prisma/client").$Enums.UserRole;

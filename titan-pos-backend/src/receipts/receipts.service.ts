@@ -1,10 +1,14 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateReceiptDto, RefundReceiptDto } from './dto/receipt.dto';
+import { EventsGateway } from '../events/events.gateway';
 
 @Injectable()
 export class ReceiptsService {
-    constructor(private prisma: PrismaService) { }
+    constructor(
+        private prisma: PrismaService,
+        private events: EventsGateway,
+    ) { }
 
     private async generateReceiptNumber(storeId: string): Promise<string> {
         const count = await this.prisma.receipt.count({ where: { storeId } });
@@ -116,6 +120,17 @@ export class ReceiptsService {
                 },
             });
         }
+
+        // Emit real-time notification to all webadmin clients in this store
+        this.events.emitReceiptCreated(dto.storeId, {
+            id: receipt.id,
+            receiptNumber: receipt.receiptNumber,
+            total: receipt.total,
+            employee: receipt.user?.name ?? 'Desconocido',
+            itemCount: receipt.lines.length,
+            paymentType: receipt.payments?.[0]?.type ?? 'CASH',
+            createdAt: receipt.createdAt,
+        });
 
         return receipt;
     }

@@ -39,9 +39,9 @@ export declare class CustomersService {
             lines: {
                 id: string;
                 name: string;
+                quantity: import("@prisma/client/runtime/library").Decimal;
                 itemId: string;
                 variantId: string | null;
-                quantity: import("@prisma/client/runtime/library").Decimal;
                 unitPrice: import("@prisma/client/runtime/library").Decimal;
                 discountAmount: import("@prisma/client/runtime/library").Decimal;
                 taxAmount: import("@prisma/client/runtime/library").Decimal;

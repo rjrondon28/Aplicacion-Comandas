@@ -21,6 +21,12 @@ enum UserRole {
   KITCHEN
 }
 
+enum SellUnit {
+  UNIT          // Se vende por unidad
+  WEIGHT        // Se vende por peso (kg, lb)
+  VOLUME        // Se vende por volumen (L, ml)
+}
+
 model User {
   id            String    @id @default(uuid())
   email         String    @unique
@@ -118,22 +124,42 @@ model Item {
   name        String
   description String?
   imageUrl    String?
+  itemColor   String?   // Color hex para representación visual (#FF5733)
+  itemShape   String?   // 'circle' | 'square' | 'rounded'
   categoryId  String?
   category    Category? @relation(fields: [categoryId], references: [id])
   taxId       String?
   tax         Tax?      @relation(fields: [taxId], references: [id])
+  sellUnit    SellUnit  @default(UNIT)
+  isComposite Boolean   @default(false)  // true = artículo compuesto
   isActive    Boolean   @default(true)
   isFavorite  Boolean   @default(false)
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
   deletedAt   DateTime?
 
-  variants    ItemVariant[]
-  modifiers   ItemModifierGroup[]
-  storeItems  StoreItem[]
-  receiptLines ReceiptLine[]
+  variants       ItemVariant[]
+  modifiers      ItemModifierGroup[]
+  storeItems     StoreItem[]
+  receiptLines   ReceiptLine[]
+  compositeOf    CompositeItem[] @relation("ParentItem")  // componentes de este
+  usedInComposite CompositeItem[] @relation("ChildItem")  // en qué composites aparece
 
   @@map("items")
+}
+
+/// Artículo compuesto: un item padre que está formado por n items hijo
+model CompositeItem {
+  id       String @id @default(uuid())
+  parentId String
+  childId  String
+  quantity Decimal @default(1) @db.Decimal(10, 3)
+
+  parent Item @relation("ParentItem", fields: [parentId], references: [id], onDelete: Cascade)
+  child  Item @relation("ChildItem",  fields: [childId],  references: [id])
+
+  @@unique([parentId, childId])
+  @@map("composite_items")
 }
 
 model ItemVariant {

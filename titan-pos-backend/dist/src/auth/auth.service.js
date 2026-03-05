@@ -92,13 +92,22 @@ let AuthService = class AuthService {
         await this.prisma.refreshToken.deleteMany({ where: { userId } });
         return { message: 'Logged out successfully' };
     }
-    async register(email, password, name, role = client_1.UserRole.CASHIER) {
+    async register(email, password, name, storeName, pin) {
         const existing = await this.prisma.user.findUnique({ where: { email } });
         if (existing)
-            throw new common_1.ConflictException('Email already in use');
+            throw new common_1.ConflictException('Este email ya está en uso');
         const hash = await argon2.hash(password);
-        const user = await this.prisma.user.create({
-            data: { email, passwordHash: hash, name, role },
+        const { user } = await this.prisma.$transaction(async (tx) => {
+            const user = await tx.user.create({
+                data: { email, passwordHash: hash, name, role: client_1.UserRole.OWNER, isActive: true },
+            });
+            const store = await tx.store.create({
+                data: { name: storeName, currency: 'USD' },
+            });
+            await tx.storeEmployee.create({
+                data: { userId: user.id, storeId: store.id, pin },
+            });
+            return { user, store };
         });
         return this.generateTokens(user.id, user.email, user.role);
     }

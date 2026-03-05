@@ -26,6 +26,9 @@ let AuthController = class AuthController {
         this.authService = authService;
         this.storesService = storesService;
     }
+    register(dto) {
+        return this.authService.register(dto.email, dto.password, dto.name, dto.storeName, dto.pin);
+    }
     getPublicStores() {
         return this.storesService.findAll();
     }
@@ -46,6 +49,13 @@ let AuthController = class AuthController {
     }
 };
 exports.AuthController = AuthController;
+__decorate([
+    (0, common_1.Post)('register'),
+    __param(0, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [auth_dto_1.RegisterDto]),
+    __metadata("design:returntype", void 0)
+], AuthController.prototype, "register", null);
 __decorate([
     (0, common_1.Get)('stores'),
     __metadata("design:type", Function),

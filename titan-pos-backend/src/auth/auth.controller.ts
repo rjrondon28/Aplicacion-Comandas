@@ -1,6 +1,6 @@
 import { Controller, Post, Body, Get, UseGuards, Req } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { LoginDto, RefreshTokenDto, PinLoginDto } from './dto/auth.dto';
+import { LoginDto, RefreshTokenDto, PinLoginDto, RegisterDto } from './dto/auth.dto';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { StoresService } from '../stores/stores.service';
@@ -10,7 +10,13 @@ import { StoresService } from '../stores/stores.service';
 export class AuthController {
     constructor(private authService: AuthService, private storesService: StoresService) { }
 
-    /** Endpoint público: devuelve las tiendas disponibles para seleccionar en el PIN login */
+    /** Registro público — crea cuenta + tienda + primer empleado */
+    @Post('register')
+    register(@Body() dto: RegisterDto) {
+        return this.authService.register(dto.email, dto.password, dto.name, dto.storeName, dto.pin);
+    }
+
+    /** Endpoint público: devuelve las tiendas disponibles para el PIN login */
     @Get('stores')
     getPublicStores() {
         return this.storesService.findAll();

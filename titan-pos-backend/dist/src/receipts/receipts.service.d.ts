@@ -1,8 +1,10 @@
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateReceiptDto, RefundReceiptDto } from './dto/receipt.dto';
+import { EventsGateway } from '../events/events.gateway';
 export declare class ReceiptsService {
     private prisma;
-    constructor(prisma: PrismaService);
+    private events;
+    constructor(prisma: PrismaService, events: EventsGateway);
     private generateReceiptNumber;
     create(dto: CreateReceiptDto, userId: string): Promise<{
         user: {
@@ -30,9 +32,13 @@ export declare class ReceiptsService {
                 createdAt: Date;
                 updatedAt: Date;
                 description: string | null;
-                imageUrl: string | null;
                 categoryId: string | null;
                 taxId: string | null;
+                sellUnit: import(".prisma/client").$Enums.SellUnit;
+                isComposite: boolean;
+                itemColor: string | null;
+                itemShape: string | null;
+                imageUrl: string | null;
                 isFavorite: boolean;
                 deletedAt: Date | null;
             };
@@ -48,19 +54,19 @@ export declare class ReceiptsService {
                 name: string;
                 createdAt: Date;
                 updatedAt: Date;
-                sku: string | null;
-                barcode: string | null;
                 price: import("@prisma/client/runtime/library").Decimal;
                 cost: import("@prisma/client/runtime/library").Decimal;
                 deletedAt: Date | null;
+                sku: string | null;
+                barcode: string | null;
                 itemId: string;
             } | null;
         } & {
             id: string;
             name: string;
+            quantity: import("@prisma/client/runtime/library").Decimal;
             itemId: string;
             variantId: string | null;
-            quantity: import("@prisma/client/runtime/library").Decimal;
             unitPrice: import("@prisma/client/runtime/library").Decimal;
             discountAmount: import("@prisma/client/runtime/library").Decimal;
             taxAmount: import("@prisma/client/runtime/library").Decimal;
@@ -115,9 +121,9 @@ export declare class ReceiptsService {
         lines: {
             id: string;
             name: string;
+            quantity: import("@prisma/client/runtime/library").Decimal;
             itemId: string;
             variantId: string | null;
-            quantity: import("@prisma/client/runtime/library").Decimal;
             unitPrice: import("@prisma/client/runtime/library").Decimal;
             discountAmount: import("@prisma/client/runtime/library").Decimal;
             taxAmount: import("@prisma/client/runtime/library").Decimal;
@@ -177,9 +183,13 @@ export declare class ReceiptsService {
                 createdAt: Date;
                 updatedAt: Date;
                 description: string | null;
-                imageUrl: string | null;
                 categoryId: string | null;
                 taxId: string | null;
+                sellUnit: import(".prisma/client").$Enums.SellUnit;
+                isComposite: boolean;
+                itemColor: string | null;
+                itemShape: string | null;
+                imageUrl: string | null;
                 isFavorite: boolean;
                 deletedAt: Date | null;
             };
@@ -195,19 +205,19 @@ export declare class ReceiptsService {
                 name: string;
                 createdAt: Date;
                 updatedAt: Date;
-                sku: string | null;
-                barcode: string | null;
                 price: import("@prisma/client/runtime/library").Decimal;
                 cost: import("@prisma/client/runtime/library").Decimal;
                 deletedAt: Date | null;
+                sku: string | null;
+                barcode: string | null;
                 itemId: string;
             } | null;
         } & {
             id: string;
             name: string;
+            quantity: import("@prisma/client/runtime/library").Decimal;
             itemId: string;
             variantId: string | null;
-            quantity: import("@prisma/client/runtime/library").Decimal;
             unitPrice: import("@prisma/client/runtime/library").Decimal;
             discountAmount: import("@prisma/client/runtime/library").Decimal;
             taxAmount: import("@prisma/client/runtime/library").Decimal;
