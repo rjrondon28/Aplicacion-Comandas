@@ -48,6 +48,7 @@ class CreateItemDto {
     lowStockAlert;
     modifierGroupIds;
     components;
+    storeId;
 }
 exports.CreateItemDto = CreateItemDto;
 __decorate([
@@ -135,6 +136,11 @@ __decorate([
     (0, class_transformer_1.Type)(() => CompositeComponentDto),
     __metadata("design:type", Array)
 ], CreateItemDto.prototype, "components", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreateItemDto.prototype, "storeId", void 0);
 class UpdateItemDto extends (0, mapped_types_1.PartialType)(CreateItemDto) {
 }
 exports.UpdateItemDto = UpdateItemDto;
@@ -242,7 +248,7 @@ let ItemsService = class ItemsService {
     }
     async update(id, dto) {
         await this.findOne(id);
-        const { modifierGroupIds, components, price, cost, stock, lowStockAlert, trackInventory, ...rest } = dto;
+        const { modifierGroupIds, components, price, cost, stock, lowStockAlert, trackInventory, storeId, ...rest } = dto;
         const item = await this.prisma.item.update({
             where: { id },
             data: rest,
@@ -260,6 +266,31 @@ let ItemsService = class ItemsService {
                 data: {
                     ...(price !== undefined && { price }),
                     ...(cost !== undefined && { cost }),
+                },
+            });
+        }
+        if (storeId && (stock !== undefined || lowStockAlert !== undefined || trackInventory !== undefined)) {
+            const variantId = item.variants[0]?.id ?? null;
+            await this.prisma.storeItem.upsert({
+                where: {
+                    storeId_itemId_variantId: {
+                        storeId, itemId: id, variantId: variantId,
+                    },
+                },
+                update: {
+                    ...(stock !== undefined && { stock }),
+                    ...(lowStockAlert !== undefined && { lowStockAlert }),
+                    ...(trackInventory !== undefined && { trackInventory }),
+                    ...(price !== undefined && { price }),
+                    ...(cost !== undefined && { cost }),
+                },
+                create: {
+                    storeId, itemId: id, variantId,
+                    stock: stock ?? 0,
+                    lowStockAlert: lowStockAlert ?? null,
+                    trackInventory: trackInventory ?? true,
+                    price: price ?? 0,
+                    cost: cost ?? 0,
                 },
             });
         }
@@ -307,6 +338,11 @@ let ItemsService = class ItemsService {
                 item: { include: { category: true, tax: true } },
                 variant: true,
             },
+        });
+    }
+    getStoreItemByItemAndStore(itemId, storeId) {
+        return this.prisma.storeItem.findFirst({
+            where: { itemId, storeId },
         });
     }
     async getCompositePrice(parentId) {

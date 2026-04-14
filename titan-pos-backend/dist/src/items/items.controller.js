@@ -36,9 +36,12 @@ let ItemsController = class ItemsController {
         return this.service.update(id, dto);
     }
     remove(id) { return this.service.remove(id); }
-    updateImage(id, file) {
-        const imageUrl = `/uploads/items/${file.filename}`;
+    updateImage(id, req) {
+        const imageUrl = `/uploads/items/${req.file.filename}`;
         return this.service.updateImage(id, imageUrl);
+    }
+    getStoreItem(itemId, storeId) {
+        return this.service.getStoreItemByItemAndStore(itemId, storeId);
     }
     getCompositePrice(id) {
         return this.service.getCompositePrice(id);
@@ -93,11 +96,19 @@ __decorate([
     (0, swagger_1.ApiConsumes)('multipart/form-data'),
     (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)('file', { storage: imageStorage })),
     __param(0, (0, common_1.Param)('id')),
-    __param(1, (0, common_1.UploadedFile)()),
+    __param(1, (0, common_1.Req)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", void 0)
 ], ItemsController.prototype, "updateImage", null);
+__decorate([
+    (0, common_1.Get)(':id/store/:storeId'),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Param)('storeId')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, String]),
+    __metadata("design:returntype", void 0)
+], ItemsController.prototype, "getStoreItem", null);
 __decorate([
     (0, common_1.Get)(':id/composite-price'),
     __param(0, (0, common_1.Param)('id')),

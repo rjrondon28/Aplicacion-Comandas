@@ -7,10 +7,12 @@ const core_1 = require("@nestjs/core");
 const app_module_1 = require("./app.module");
 const common_1 = require("@nestjs/common");
 const swagger_1 = require("@nestjs/swagger");
+const path_1 = require("path");
 const helmet_1 = __importDefault(require("helmet"));
 async function bootstrap() {
     const app = await core_1.NestFactory.create(app_module_1.AppModule);
-    app.use((0, helmet_1.default)());
+    app.useStaticAssets((0, path_1.join)(process.cwd(), 'uploads'), { prefix: '/uploads' });
+    app.use((0, helmet_1.default)({ crossOriginResourcePolicy: false }));
     app.enableCors({ origin: '*', methods: 'GET,PUT,PATCH,POST,DELETE,OPTIONS' });
     app.useGlobalPipes(new common_1.ValidationPipe({
         whitelist: true,

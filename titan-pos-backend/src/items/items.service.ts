@@ -20,13 +20,13 @@ export class CreateItemDto {
     @IsOptional() @IsString() description?: string;
     @IsOptional() @IsString() categoryId?: string;
     @IsOptional() @IsString() taxId?: string;
-    @IsOptional() @IsString() discountId?: string; // aplicado al artículo
+    @IsOptional() @IsString() discountId?: string;
     @IsEnum(SellUnit) @IsOptional() sellUnit?: SellUnit;
     @IsOptional() @IsBoolean() isActive?: boolean;
     @IsOptional() @IsBoolean() isComposite?: boolean;
     // Representación visual
     @IsOptional() @IsString() itemColor?: string;
-    @IsOptional() @IsString() itemShape?: string;  // 'circle' | 'square' | 'rounded'
+    @IsOptional() @IsString() itemShape?: string;
     // Precio/costo (variant por defecto)
     @IsOptional() @IsNumber() price?: number;
     @IsOptional() @IsNumber() cost?: number;
@@ -37,6 +37,8 @@ export class CreateItemDto {
     // Relaciones
     @IsOptional() @IsArray() modifierGroupIds?: string[];
     @IsOptional() @IsArray() @Type(() => CompositeComponentDto) components?: CompositeComponentDto[];
+    // storeId — necesario para upsert de StoreItem con stock al guardar desde el webadmin
+    @IsOptional() @IsString() storeId?: string;
 }
 
 export class UpdateItemDto extends PartialType(CreateItemDto) { }
@@ -130,11 +132,12 @@ export class ItemsService {
         return item;
     }
 
-    async update(id: string, dto: UpdateItemDto) {
+    async update(id: string, dto: UpdateItemDto & { storeId?: string }) {
         await this.findOne(id);
         const {
             modifierGroupIds, components,
             price, cost, stock, lowStockAlert, trackInventory,
+            storeId,  // opcional: para upsert de StoreItem
             ...rest
         } = dto as any;
 
@@ -157,6 +160,33 @@ export class ItemsService {
                 data: {
                     ...(price !== undefined && { price }),
                     ...(cost !== undefined && { cost }),
+                },
+            });
+        }
+
+        // Persistir stock/lowStockAlert/trackInventory en StoreItem
+        if (storeId && (stock !== undefined || lowStockAlert !== undefined || trackInventory !== undefined)) {
+            const variantId = item.variants[0]?.id ?? null;
+            await this.prisma.storeItem.upsert({
+                where: {
+                    storeId_itemId_variantId: {
+                        storeId, itemId: id, variantId: variantId as any,
+                    },
+                },
+                update: {
+                    ...(stock !== undefined && { stock }),
+                    ...(lowStockAlert !== undefined && { lowStockAlert }),
+                    ...(trackInventory !== undefined && { trackInventory }),
+                    ...(price !== undefined && { price }),
+                    ...(cost !== undefined && { cost }),
+                },
+                create: {
+                    storeId, itemId: id, variantId,
+                    stock: stock ?? 0,
+                    lowStockAlert: lowStockAlert ?? null,
+                    trackInventory: trackInventory ?? true,
+                    price: price ?? 0,
+                    cost: cost ?? 0,
                 },
             });
         }
@@ -213,6 +243,12 @@ export class ItemsService {
                 item: { include: { category: true, tax: true } },
                 variant: true,
             },
+        });
+    }
+
+    getStoreItemByItemAndStore(itemId: string, storeId: string) {
+        return this.prisma.storeItem.findFirst({
+            where: { itemId, storeId },
         });
     }
 

@@ -1,6 +1,6 @@
 import {
     Controller, Get, Post, Body, Param, Patch, Delete,
-    Query, UseGuards, UseInterceptors, UploadedFile,
+    Query, UseGuards, UseInterceptors, Req,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
@@ -46,13 +46,18 @@ export class ItemsController {
     @Delete(':id')
     remove(@Param('id') id: string) { return this.service.remove(id); }
 
-    /** Upload / reemplazar imagen del artículo */
     @Patch(':id/image')
     @ApiConsumes('multipart/form-data')
     @UseInterceptors(FileInterceptor('file', { storage: imageStorage }))
-    updateImage(@Param('id') id: string, @UploadedFile() file: Express.Multer.File) {
-        const imageUrl = `/uploads/items/${file.filename}`;
+    updateImage(@Param('id') id: string, @Req() req: any) {
+        const imageUrl = `/uploads/items/${req.file.filename}`;
         return this.service.updateImage(id, imageUrl);
+    }
+
+    /** StoreItem de un artículo específico en una tienda (para cargar stock al editar) */
+    @Get(':id/store/:storeId')
+    getStoreItem(@Param('id') itemId: string, @Param('storeId') storeId: string) {
+        return this.service.getStoreItemByItemAndStore(itemId, storeId);
     }
 
     /** Precio calculado del compuesto */

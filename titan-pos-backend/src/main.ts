@@ -2,13 +2,18 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { NestExpressApplication } from '@nestjs/platform-express';
+import { join } from 'path';
 import helmet from 'helmet';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
-  // Security
-  app.use(helmet());
+  // Servir archivos estáticos desde uploads/
+  app.useStaticAssets(join(process.cwd(), 'uploads'), { prefix: '/uploads' });
+
+  // Security — crossOriginResourcePolicy: false permite que el webadmin cargue imágenes
+  app.use(helmet({ crossOriginResourcePolicy: false }));
   app.enableCors({ origin: '*', methods: 'GET,PUT,PATCH,POST,DELETE,OPTIONS' });
 
   // Global validation

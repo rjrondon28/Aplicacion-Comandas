@@ -1,5 +1,14 @@
-import { useState, useEffect, useRef } from 'react';
-import { api } from '../api';
+import { useState, useEffect } from 'react';
+import { api, API_URL } from '../api';
+import { useAuth } from '../context/AuthContext';
+import { NumInput } from '../components/NumInput';
+
+// ── Base URL del backend para imágenes ───────────────────────────────────────
+const BACKEND = API_URL.replace('/api/v1', ''); // http://localhost:3000
+
+// ── Helper: convierte ruta relativa a URL absoluta ────────────────────────────
+const imgSrc = (url?: string) =>
+    !url ? '' : url.startsWith('http') ? url : `${BACKEND}${url}`;
 
 // ── Tipos ────────────────────────────────────────────────────────────────────
 interface Category { id: string; name: string; color?: string; }
@@ -57,11 +66,12 @@ export default function ItemsPage() {
         fetch();
     };
 
-    // Representación del artículo
-    const ItemBadge = ({ item }: { item: Item }) => {
+    // ── Badge visual del artículo (fuera del componente para evitar re-mounts) ───
+    function ItemBadge({ item }: { item: Item }) {
         const br = SHAPES.find(s => s.key === (item.itemShape ?? 'rounded'))?.borderRadius ?? 12;
-        if (item.imageUrl) {
-            return <img src={item.imageUrl} alt={item.name} style={{ width: 40, height: 40, borderRadius: br, objectFit: 'cover' }} />;
+        const src = imgSrc(item.imageUrl);
+        if (src) {
+            return <img src={src} alt={item.name} style={{ width: 40, height: 40, borderRadius: br, objectFit: 'cover' }} />;
         }
         return (
             <div style={{
@@ -73,7 +83,7 @@ export default function ItemsPage() {
                 {item.name.charAt(0).toUpperCase()}
             </div>
         );
-    };
+    }
 
     return (
         <div>
@@ -97,7 +107,13 @@ export default function ItemsPage() {
                         </thead>
                         <tbody>
                             {filtered.map(item => (
-                                <tr key={item.id}>
+                                <tr
+                                    key={item.id}
+                                    onClick={() => setModal(item)}
+                                    style={{ cursor: 'pointer' }}
+                                    onMouseEnter={e => (e.currentTarget.style.background = 'var(--surface2)')}
+                                    onMouseLeave={e => (e.currentTarget.style.background = '')}
+                                >
                                     <td>
                                         <div className="flex gap-3" style={{ alignItems: 'center' }}>
                                             <ItemBadge item={item} />
@@ -146,6 +162,9 @@ export default function ItemsPage() {
 
 // ── Modal formulario completo ─────────────────────────────────────────────────
 function ItemModal({ item, onClose, onSaved }: { item?: Item | null; onClose: () => void; onSaved: () => void }) {
+    const { user } = useAuth();
+    const storeId: string | undefined = (user as any)?.storeId;
+
     const [categories, setCategories] = useState<Category[]>([]);
     const [modGroups, setModGroups] = useState<ModGroup[]>([]);
     const [taxes, setTaxes] = useState<Tax[]>([]);
@@ -171,7 +190,8 @@ function ItemModal({ item, onClose, onSaved }: { item?: Item | null; onClose: ()
     const [itemColor, setItemColor] = useState(item?.itemColor ?? '#e8380d');
     const [itemShape, setItemShape] = useState(item?.itemShape ?? 'rounded');
     const [imgFile, setImgFile] = useState<File | null>(null);
-    const [imgPreview, setImgPreview] = useState(item?.imageUrl ?? '');
+    // imgSrc() convierte /uploads/... → http://localhost:3000/uploads/...
+    const [imgPreview, setImgPreview] = useState(imgSrc(item?.imageUrl));
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
     const [activeTab, setActiveTab] = useState<'general' | 'inventory' | 'modifiers' | 'composite' | 'visual'>('general');
@@ -180,8 +200,18 @@ function ItemModal({ item, onClose, onSaved }: { item?: Item | null; onClose: ()
         api.get('/categories').then(r => setCategories(r.data));
         api.get('/modifiers/groups').catch(() => api.get('/modifiers')).then(r => setModGroups(r.data));
         api.get('/taxes').catch(() => setTaxes([])).then(r => Array.isArray(r?.data) && setTaxes(r.data));
-        if (!item) return; // si editando, cargar todos los items para el compuesto
+        if (!item) return;
         api.get('/items', { params: { includeInactive: 'true' } }).then(r => setAllItems(r.data.filter((i: Item) => i.id !== item?.id)));
+        // Cargar stock actual del storeItem si existe
+        if (storeId) {
+            api.get(`/items/${item.id}/store/${storeId}`).then(r => {
+                if (r.data) {
+                    setStock(Number(r.data.stock ?? 0));
+                    setLowStock(Number(r.data.lowStockAlert ?? 5));
+                    setTrackInv(r.data.trackInventory ?? true);
+                }
+            }).catch(() => { });
+        }
     }, []);
 
     const compositeTotal = components.reduce((s, c) => s + c.unitPrice * c.quantity, 0);
@@ -204,6 +234,13 @@ function ItemModal({ item, onClose, onSaved }: { item?: Item | null; onClose: ()
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault(); setError(''); setLoading(true);
+
+        // Validar que alerta de stock bajo no supere el stock disponible
+        if (trackInv && lowStock > stock && stock > 0) {
+            setError(`⚠️ La alerta de stock bajo (${lowStock}) no puede ser mayor al stock actual (${stock}).`);
+            setLoading(false); return;
+        }
+
         try {
             const body: any = {
                 name, description, categoryId: categoryId || undefined, taxId: taxId || undefined,
@@ -211,6 +248,8 @@ function ItemModal({ item, onClose, onSaved }: { item?: Item | null; onClose: ()
                 stock, lowStockAlert: lowStock, itemColor, itemShape,
                 modifierGroupIds: selModGroups,
                 components: isComposite ? components.map(c => ({ childId: c.childId, quantity: c.quantity })) : [],
+                // storeId para upsert de StoreItem con stock
+                storeId: storeId || undefined,
             };
             let saved: any;
             if (item) saved = await api.patch(`/items/${item.id}`, body);
@@ -278,14 +317,14 @@ function ItemModal({ item, onClose, onSaved }: { item?: Item | null; onClose: ()
                                 </div>
                                 <div className="form-field">
                                     <label>Precio de venta ($)</label>
-                                    <input type="number" step="0.01" min="0" value={price} onChange={e => setPrice(Number(e.target.value))} />
+                                    <NumInput value={price} onChange={setPrice} />
                                     {isComposite && compositeTotal > 0 && (
                                         <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Calculado: ${compositeTotal.toFixed(2)}</span>
                                     )}
                                 </div>
                                 <div className="form-field">
                                     <label>Costo ($)</label>
-                                    <input type="number" step="0.01" min="0" value={cost} onChange={e => setCost(Number(e.target.value))} />
+                                    <NumInput value={cost} onChange={setCost} />
                                 </div>
                                 <div className="form-field">
                                     <label>Se vende por</label>
@@ -322,11 +361,11 @@ function ItemModal({ item, onClose, onSaved }: { item?: Item | null; onClose: ()
                                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
                                     <div className="form-field">
                                         <label>Stock actual</label>
-                                        <input type="number" step="0.001" min="0" value={stock} onChange={e => setStock(Number(e.target.value))} />
+                                        <NumInput value={stock} onChange={setStock} decimals={3} />
                                     </div>
                                     <div className="form-field">
                                         <label>⚠️ Alerta de stock bajo</label>
-                                        <input type="number" step="1" min="0" value={lowStock} onChange={e => setLowStock(Number(e.target.value))} />
+                                        <NumInput value={lowStock} onChange={setLowStock} decimals={0} />
                                     </div>
                                     <div className="form-field" style={{ gridColumn: 'span 2' }}>
                                         <label style={{ display: 'flex', gap: 10, alignItems: 'center', cursor: 'pointer' }}>
